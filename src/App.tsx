@@ -3,6 +3,7 @@ import { Toaster } from "react-hot-toast";
 
 import { Router } from "./Router";
 import { AuthProvider } from "./app/contexts/AuthContext";
+import { TenantProvider } from "./app/contexts/TenantContext";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -16,11 +17,13 @@ const queryClient = new QueryClient({
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <Router />
+      <TenantProvider>
+        <AuthProvider>
+          <Router />
 
-        <Toaster />
-      </AuthProvider>
+          <Toaster />
+        </AuthProvider>
+      </TenantProvider>
     </QueryClientProvider>
   );
 }

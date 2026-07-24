@@ -1,6 +1,7 @@
 import { Routes, Route, BrowserRouter } from "react-router-dom";
 
 import { AuthGuard } from "./AuthGuard";
+import { ROLES } from "../app/config/roles";
 import { Login } from "../view/pages/Login/indes";
 import { AuthLayout } from "../view/layouts/AuthLayout";
 import { WrappedScreen } from "../view/layouts/WrappedScreen";
@@ -41,9 +42,17 @@ export function Router() {
 
         <Route element={<AuthGuard isPrivate />}>
           <Route element={<WrappedScreen />}>
-            <Route path="admin" element={<Dashboard />} />
-            <Route path="users" element={<h1>Admin Users</h1>} />
             <Route path="settings" element={<ProfilePage />} />
+          </Route>
+        </Route>
+
+        <Route
+          element={
+            <AuthGuard isPrivate roles={[ROLES.ADMIN, ROLES.OPERATOR]} />
+          }
+        >
+          <Route element={<WrappedScreen />}>
+            <Route path="admin" element={<Dashboard />} />
             <Route path="orders" element={<AdminRequest />} />
             <Route path="reports" element={<OrderPage />} />
             <Route path="abuse-monitoring" element={<AbuseMonitoringPage />} />
@@ -56,6 +65,16 @@ export function Router() {
               element={<RequestSuccess />}
             />
             <Route path="map" element={<RequestsMap />} />
+          </Route>
+        </Route>
+
+        <Route
+          element={
+            <AuthGuard isPrivate roles={[ROLES.ADMIN, ROLES.SUPER_ADMIN]} />
+          }
+        >
+          <Route element={<WrappedScreen />}>
+            <Route path="users" element={<h1>Admin Users</h1>} />
           </Route>
         </Route>
       </Routes>

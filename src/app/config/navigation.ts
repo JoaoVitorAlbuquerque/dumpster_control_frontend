@@ -1,0 +1,66 @@
+import type { ComponentType } from "react";
+import { ROLES, type Role } from "./roles";
+import { HomeIcon } from "../../view/components/icons/HomeIcon";
+import { SquarePlusIcon } from "../../view/components/icons/SquarePlusIcon";
+import { SheetIcon } from "../../view/components/icons/SheetIcon";
+import { TriangleAlertIcon } from "../../view/components/icons/TriangleAlertIcon";
+import { SearchIcon } from "../../view/components/icons/SearchIcon";
+import { MapPinned } from "../../view/components/icons/MapPinned";
+
+export interface NavItem {
+  label: string;
+  to: string;
+  icon: ComponentType<{ className?: string }>;
+  /** Papéis que podem ver o item. Vazio = qualquer papel autenticado. */
+  roles: Role[];
+}
+
+export const authenticatedNavItems: NavItem[] = [
+  { label: "Home", to: "/", icon: HomeIcon, roles: [] },
+  {
+    label: "Solicitar Caçamba",
+    to: "/orders",
+    icon: SquarePlusIcon,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Pedidos",
+    to: "/reports",
+    icon: SheetIcon,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Alertas",
+    to: "/abuse-monitoring",
+    icon: TriangleAlertIcon,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Consultar Protocolo",
+    to: "/admin/consult-protocol",
+    icon: SearchIcon,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Mapa",
+    to: "/map",
+    icon: MapPinned,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+];
+
+export const publicNavItems: NavItem[] = [
+  { label: "Solicitar Caçamba", to: "/", icon: SquarePlusIcon, roles: [] },
+  {
+    label: "Consultar Protocolo",
+    to: "/consult-protocol",
+    icon: SearchIcon,
+    roles: [],
+  },
+];
+
+export function getVisibleNavItems(items: NavItem[], role: Role | undefined) {
+  return items.filter(
+    (item) => item.roles.length === 0 || (role && item.roles.includes(role)),
+  );
+}

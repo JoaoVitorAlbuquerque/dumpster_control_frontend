@@ -1,19 +1,22 @@
 import { Outlet } from "react-router-dom";
 import logo from "../../assets/logo-moreira_sales.png";
-import { SquarePlusIcon } from "../components/icons/SquarePlusIcon";
 import { NavigateLink } from "../components/NavigateLink";
 import { UserIcon } from "../components/icons/UserIcon";
 import { useAuth } from "../../app/hooks/useAuth";
-import { SearchIcon } from "../components/icons/SearchIcon";
-import { MapPinned } from "../components/icons/MapPinned";
-import { SheetIcon } from "../components/icons/SheetIcon";
-import { HomeIcon } from "../components/icons/HomeIcon";
 import { UserMenu } from "../components/UserMenu";
-import { TriangleAlertIcon } from "../components/icons/TriangleAlertIcon";
 import { MobileMenu } from "../components/MobileMenu";
+import {
+  authenticatedNavItems,
+  publicNavItems,
+  getVisibleNavItems,
+} from "../../app/config/navigation";
 
 export function WrappedScreen() {
-  const { signedIn } = useAuth();
+  const { signedIn, role } = useAuth();
+
+  const visibleNavItems = signedIn
+    ? getVisibleNavItems(authenticatedNavItems, role)
+    : publicNavItems;
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
@@ -26,49 +29,15 @@ export function WrappedScreen() {
           />
 
           <div className="hidden md:flex items-center gap-4">
-            {signedIn ? (
-              <>
-                <NavigateLink icon={<HomeIcon />} linkTo="/">
-                  Home
-                </NavigateLink>
-
-                <NavigateLink icon={<SquarePlusIcon />} linkTo="/orders">
-                  Solicitar Caçamba
-                </NavigateLink>
-
-                <NavigateLink icon={<SheetIcon />} linkTo="/reports">
-                  Pedidos
-                </NavigateLink>
-
-                <NavigateLink
-                  icon={<TriangleAlertIcon />}
-                  linkTo="/abuse-monitoring"
-                >
-                  Alertas
-                </NavigateLink>
-
-                <NavigateLink
-                  icon={<SearchIcon />}
-                  linkTo="/admin/consult-protocol"
-                >
-                  Consultar Protocolo
-                </NavigateLink>
-
-                <NavigateLink icon={<MapPinned />} linkTo="/map">
-                  Mapa
-                </NavigateLink>
-              </>
-            ) : (
-              <>
-                <NavigateLink icon={<SquarePlusIcon />} linkTo="/">
-                  Solicitar Caçamba
-                </NavigateLink>
-
-                <NavigateLink icon={<SearchIcon />} linkTo="/consult-protocol">
-                  Consultar Protocolo
-                </NavigateLink>
-              </>
-            )}
+            {visibleNavItems.map((item) => (
+              <NavigateLink
+                key={item.to}
+                icon={<item.icon />}
+                linkTo={item.to}
+              >
+                {item.label}
+              </NavigateLink>
+            ))}
           </div>
 
           <div className="hidden md:flex">
@@ -81,7 +50,7 @@ export function WrappedScreen() {
             )}
           </div>
 
-          <MobileMenu signedIn={signedIn} />
+          <MobileMenu signedIn={signedIn} navItems={visibleNavItems} />
         </div>
       </header>
 

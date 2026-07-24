@@ -2,8 +2,14 @@ import { useState, useRef, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { NavigateLink } from "./NavigateLink";
 import { useLocation } from "react-router-dom";
+import type { NavItem } from "../../app/config/navigation";
 
-export function MobileMenu({ signedIn }: { signedIn: boolean }) {
+interface MobileMenuProps {
+  signedIn: boolean;
+  navItems: NavItem[];
+}
+
+export function MobileMenu({ signedIn, navItems }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
@@ -32,25 +38,14 @@ export function MobileMenu({ signedIn }: { signedIn: boolean }) {
             className="absolute top-16 left-0 w-full bg-white shadow-lg flex flex-col p-4 gap-3 z-50"
             onClick={(e) => e.stopPropagation()}
           >
-            {signedIn ? (
-              <>
-                <NavigateLink linkTo="/">Home</NavigateLink>
-                <NavigateLink linkTo="/orders">Solicitar Caçamba</NavigateLink>
-                <NavigateLink linkTo="/reports">Pedidos</NavigateLink>
-                <NavigateLink linkTo="/admin/consult-protocol">
-                  Consultar Protocolo
-                </NavigateLink>
-                <NavigateLink linkTo="/abuse-monitoring">Alertas</NavigateLink>
-                <NavigateLink linkTo="/map">Mapa</NavigateLink>
-              </>
-            ) : (
-              <>
-                <NavigateLink linkTo="/">Solicitar Caçamba</NavigateLink>
-                <NavigateLink linkTo="/consult-protocol">
-                  Consultar Protocolo
-                </NavigateLink>
-                <NavigateLink linkTo="/login">Log-in</NavigateLink>
-              </>
+            {navItems.map((item) => (
+              <NavigateLink key={item.to} linkTo={item.to}>
+                {item.label}
+              </NavigateLink>
+            ))}
+
+            {!signedIn && (
+              <NavigateLink linkTo="/login">Log-in</NavigateLink>
             )}
           </div>
         </div>
