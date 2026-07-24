@@ -22,6 +22,10 @@ import { AssetFormPage } from "../view/pages/AssetForm";
 import { AssetDetailPage } from "../view/pages/AssetDetail";
 import { AssetCategoriesPage } from "../view/pages/AssetCategories";
 import { ReportJobsPage } from "../view/pages/ReportJobs";
+import { ServicesPage } from "../view/pages/Services";
+import { WorkflowsPage } from "../view/pages/Workflows";
+import { WorkflowFormPage } from "../view/pages/WorkflowForm";
+import { WorkflowDetailPage } from "../view/pages/WorkflowDetail";
 
 export function Router() {
   return (
@@ -91,6 +95,10 @@ export function Router() {
         <Route element={<AuthGuard isPrivate roles={[ROLES.ADMIN]} />}>
           <Route element={<WrappedScreen />}>
             <Route path="asset-categories" element={<AssetCategoriesPage />} />
+            <Route path="services" element={<ServicesPage />} />
+            <Route path="workflows" element={<WorkflowsPage />} />
+            <Route path="workflows/new" element={<WorkflowFormPage />} />
+            <Route path="workflows/:id" element={<WorkflowDetailPage />} />
           </Route>
         </Route>
       </Routes>
