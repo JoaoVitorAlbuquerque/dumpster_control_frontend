@@ -17,6 +17,10 @@ import { NotFoundPage } from "../view/components/NotFoundPage";
 import { ProfilePage } from "../view/pages/ProfilePage";
 import { RequestSuccess } from "../view/pages/RequestSuccess";
 import { AbuseMonitoringPage } from "../view/pages/AbuseMonitoringPage";
+import { AssetsPage } from "../view/pages/Assets";
+import { AssetFormPage } from "../view/pages/AssetForm";
+import { AssetDetailPage } from "../view/pages/AssetDetail";
+import { AssetCategoriesPage } from "../view/pages/AssetCategories";
 
 export function Router() {
   return (
@@ -65,6 +69,10 @@ export function Router() {
               element={<RequestSuccess />}
             />
             <Route path="map" element={<RequestsMap />} />
+            <Route path="assets" element={<AssetsPage />} />
+            <Route path="assets/new" element={<AssetFormPage />} />
+            <Route path="assets/:id" element={<AssetDetailPage />} />
+            <Route path="assets/:id/edit" element={<AssetFormPage />} />
           </Route>
         </Route>
 
@@ -75,6 +83,12 @@ export function Router() {
         >
           <Route element={<WrappedScreen />}>
             <Route path="users" element={<h1>Admin Users</h1>} />
+          </Route>
+        </Route>
+
+        <Route element={<AuthGuard isPrivate roles={[ROLES.ADMIN]} />}>
+          <Route element={<WrappedScreen />}>
+            <Route path="asset-categories" element={<AssetCategoriesPage />} />
           </Route>
         </Route>
       </Routes>

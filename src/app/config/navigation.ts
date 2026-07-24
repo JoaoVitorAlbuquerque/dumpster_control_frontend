@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { Package, Tags } from "lucide-react";
 import { ROLES, type Role } from "./roles";
 import { HomeIcon } from "../../view/components/icons/HomeIcon";
 import { SquarePlusIcon } from "../../view/components/icons/SquarePlusIcon";
@@ -46,6 +47,18 @@ export const authenticatedNavItems: NavItem[] = [
     to: "/map",
     icon: MapPinned,
     roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Ativos",
+    to: "/assets",
+    icon: Package,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Categorias",
+    to: "/asset-categories",
+    icon: Tags,
+    roles: [ROLES.ADMIN],
   },
 ];
 
