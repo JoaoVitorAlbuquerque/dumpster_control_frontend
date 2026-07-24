@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { Package, Tags } from "lucide-react";
+import { Package, Tags, FileSpreadsheet } from "lucide-react";
 import { ROLES, type Role } from "./roles";
 import { HomeIcon } from "../../view/components/icons/HomeIcon";
 import { SquarePlusIcon } from "../../view/components/icons/SquarePlusIcon";
@@ -59,6 +59,12 @@ export const authenticatedNavItems: NavItem[] = [
     to: "/asset-categories",
     icon: Tags,
     roles: [ROLES.ADMIN],
+  },
+  {
+    label: "Relatórios",
+    to: "/report-jobs",
+    icon: FileSpreadsheet,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
   },
 ];
 

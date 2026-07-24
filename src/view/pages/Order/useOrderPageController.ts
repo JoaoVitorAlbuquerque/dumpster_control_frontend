@@ -1,14 +1,17 @@
 import { useCallback, useState } from "react";
-import { useRequests } from "../../../app/hooks/useRequests";
+import toast from "react-hot-toast";
 import { useSearchParams } from "react-router-dom";
-import { getFiltersFromSearchParams } from "../../../app/utils/getFiltersFromSearchParams";
+import type { Request } from "../../../app/entities/Request";
+import { useReportJobIds } from "../../../app/hooks/useReportJobIds";
+import { useRequests } from "../../../app/hooks/useRequests";
+import { httpClient } from "../../../app/services/httpClient";
+import { reportsService } from "../../../app/services/reportsService";
 import type {
   RequestFilters,
   Status,
 } from "../../../app/services/requestsService/getAll";
-import type { Request } from "../../../app/entities/Request";
-import toast from "react-hot-toast";
-import { httpClient } from "../../../app/services/httpClient";
+import { getApiErrorMessage } from "../../../app/utils/getApiErrorMessage";
+import { getFiltersFromSearchParams } from "../../../app/utils/getFiltersFromSearchParams";
 
 export function useOrderPageController() {
   const [isFiltersModalOpen, setIsFiltersModalOpen] = useState(false);
@@ -23,9 +26,11 @@ export function useOrderPageController() {
   const [filters, setFilters] = useState<RequestFilters>(initialFilters);
   const [page, setPage] = useState(1);
   const perPage = 10;
-  const [selectedForPdf, setSelectedForPdf] = useState<Set<string>>(new Set()); //
-  const [isTodayFilterActive, setIsTodayFilterActive] = useState(false); //
-  const [isLoadingDownloadPdf, setIsLoadingDownloadPdf] = useState(false); //
+  const [selectedForPdf, setSelectedForPdf] = useState<Set<string>>(new Set());
+  const [isTodayFilterActive, setIsTodayFilterActive] = useState(false);
+  const [isLoadingDownloadPdf, setIsLoadingDownloadPdf] = useState(false);
+  const { addJobId } = useReportJobIds();
+  const [isGeneratingAsyncReport, setIsGeneratingAsyncReport] = useState(false);
 
   const toggleSelectForPdf = useCallback((id: string) => {
     setSelectedForPdf((prev) => {
@@ -235,6 +240,30 @@ export function useOrderPageController() {
     }
   };
 
+  // Gera o PDF dos selecionados via fila assíncrona (acompanhado em /report-jobs)
+  // em vez de baixar direto - útil pra seleções grandes.
+  async function generateAsyncApprovedReport() {
+    if (selectedForPdf.size === 0) return;
+
+    try {
+      setIsGeneratingAsyncReport(true);
+
+      const job = await reportsService.create({
+        type: "APPROVED_PDF",
+        filters: { ids: [...selectedForPdf] },
+      });
+
+      addJobId(job.id);
+      toast.success(
+        "Relatório sendo gerado! Acompanhe o status em Relatórios.",
+      );
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, "Erro ao gerar o relatório."));
+    } finally {
+      setIsGeneratingAsyncReport(false);
+    }
+  }
+
   // const downloadApprovedPdf = async () => {
   //   try {
   //     const ids = selectedForPdf.size > 0 ? [...selectedForPdf] : undefined;
@@ -294,6 +323,7 @@ export function useOrderPageController() {
       link.remove();
       window.URL.revokeObjectURL(url);
       toast.success("Download do Excel concluído com êxito.");
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       toast.error("Erro ao baixar Excel");
     }
@@ -328,13 +358,15 @@ export function useOrderPageController() {
     handleCloseDeleteOrderModal,
     downloadApprovedPdf,
     downloadExcelReport,
-    selectedForPdf, //
-    toggleSelectForPdf, //
-    toggleSelectAllOnPage, //
-    clearPdfSelection, //
-    isTodayFilterActive, //
-    handleTodayFilter, //
-    downloadSelectedPdf, //
-    isLoadingDownloadPdf, //
+    generateAsyncApprovedReport,
+    isGeneratingAsyncReport,
+    selectedForPdf,
+    toggleSelectForPdf,
+    toggleSelectAllOnPage,
+    clearPdfSelection,
+    isTodayFilterActive,
+    handleTodayFilter,
+    downloadSelectedPdf,
+    isLoadingDownloadPdf,
   };
 }

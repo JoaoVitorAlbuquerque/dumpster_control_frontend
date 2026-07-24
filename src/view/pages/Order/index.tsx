@@ -1,4 +1,4 @@
-import { DownloadIcon, FilterIcon, X } from "lucide-react";
+import { DownloadIcon, FileSpreadsheet, FilterIcon, X } from "lucide-react";
 import { FiltersModal } from "./components/FiltersModal";
 import { OrdersTable } from "./components/OrdersTable";
 import { DeleteOrderModal } from "./modals/DeleteOrderModal";
@@ -47,6 +47,8 @@ export function OrderPage() {
     handleTodayFilter,
     downloadSelectedPdf,
     isLoadingDownloadPdf,
+    generateAsyncApprovedReport,
+    isGeneratingAsyncReport,
   } = useOrderPageController();
 
   return (
@@ -141,6 +143,21 @@ export function OrderPage() {
               </span>
               <span className="sm:hidden text-xs bg-white text-blue-700 rounded-full px-1.5 font-bold">
                 {selectedForPdf.size}
+              </span>
+            </button>
+          )}
+
+          {/* Gera o mesmo PDF via fila assíncrona (acompanhado em /report-jobs) */}
+          {selectedForPdf.size > 0 && (
+            <button
+              type="button"
+              onClick={generateAsyncApprovedReport}
+              disabled={isGeneratingAsyncReport}
+              className="flex items-center gap-1 cursor-pointer disabled:cursor-wait p-2 rounded-md bg-gray-200 hover:bg-gray-100 transition-colors"
+            >
+              <FileSpreadsheet className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline">
+                Gerar relatório (assíncrono)
               </span>
             </button>
           )}

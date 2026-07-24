@@ -21,6 +21,7 @@ import { AssetsPage } from "../view/pages/Assets";
 import { AssetFormPage } from "../view/pages/AssetForm";
 import { AssetDetailPage } from "../view/pages/AssetDetail";
 import { AssetCategoriesPage } from "../view/pages/AssetCategories";
+import { ReportJobsPage } from "../view/pages/ReportJobs";
 
 export function Router() {
   return (
@@ -73,6 +74,7 @@ export function Router() {
             <Route path="assets/new" element={<AssetFormPage />} />
             <Route path="assets/:id" element={<AssetDetailPage />} />
             <Route path="assets/:id/edit" element={<AssetFormPage />} />
+            <Route path="report-jobs" element={<ReportJobsPage />} />
           </Route>
         </Route>
 
