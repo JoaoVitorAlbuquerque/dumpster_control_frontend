@@ -11,8 +11,8 @@ export function useWorkflowDetailController() {
     (a, b) => a.order - b.order,
   );
 
-  const stateNameByKey = new Map(
-    orderedStates.map((state) => [state.key, state.name]),
+  const stateNameById = new Map(
+    orderedStates.map((state) => [state.id, state.name]),
   );
 
   function handleBack() {
@@ -23,7 +23,7 @@ export function useWorkflowDetailController() {
     workflow,
     isLoading,
     orderedStates,
-    stateNameByKey,
+    stateNameById,
     handleBack,
   };
 }

@@ -2,9 +2,11 @@ import type { Role } from "../config/roles";
 
 export type WorkflowStateCategory = "OPEN" | "IN_PROGRESS" | "DONE" | "CANCELLED";
 
+// A API devolve os estados/transições por ID (o `key` do DTO de criação é
+// temporário, só usado pra ligar as transições na hora do POST — não volta na
+// leitura).
 export interface WorkflowState {
   id: string;
-  key: string;
   name: string;
   order: number;
   isInitial?: boolean;
@@ -14,8 +16,8 @@ export interface WorkflowState {
 
 export interface WorkflowTransition {
   id: string;
-  fromKey: string;
-  toKey: string;
+  fromStateId: string;
+  toStateId: string;
   allowedRoles?: Role[];
 }
 

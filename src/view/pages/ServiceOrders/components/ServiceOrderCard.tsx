@@ -1,0 +1,49 @@
+import { UserIcon } from "../../../components/icons/UserIcon";
+import { cn } from "../../../../app/utils/cn";
+import { formatDate } from "../../../../app/utils/formatDate";
+import type { ServiceOrder } from "../../../../app/entities/ServiceOrder";
+
+interface ServiceOrderCardProps {
+  order: ServiceOrder;
+  onClick(order: ServiceOrder): void;
+}
+
+export function ServiceOrderCard({ order, onClick }: ServiceOrderCardProps) {
+  return (
+    <button
+      type="button"
+      onClick={() => onClick(order)}
+      className="w-full text-left bg-white rounded-xl p-3 shadow-sm space-y-2 cursor-pointer hover:bg-gray-50 transition-colors"
+    >
+      <div className="flex items-start justify-between gap-2">
+        <span className="font-medium text-gray-800 text-sm">
+          {order.requesterName}
+        </span>
+
+        {order.priority && (
+          <span
+            className={cn(
+              "text-xs font-semibold px-2 py-0.5 rounded-full text-white whitespace-nowrap shrink-0",
+              order.priority === "HIGH" ? "bg-red-500" : "bg-slate-500",
+            )}
+          >
+            {order.priority === "HIGH" ? "Alta" : "Baixa"}
+          </span>
+        )}
+      </div>
+
+      {order.address && (
+        <p className="text-xs text-gray-500 truncate">{order.address}</p>
+      )}
+
+      <div className="flex items-center justify-between text-xs text-gray-500 pt-1 border-t border-gray-100">
+        <span className="flex items-center gap-1">
+          <UserIcon className="w-3 h-3" />
+          {order.assignedTo?.name ?? "Não atribuído"}
+        </span>
+
+        <span>{formatDate(new Date(order.createdAt))}</span>
+      </div>
+    </button>
+  );
+}

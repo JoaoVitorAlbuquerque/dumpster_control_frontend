@@ -5,6 +5,7 @@ import {
   FileSpreadsheet,
   Wrench,
   Workflow as WorkflowIcon,
+  ClipboardList,
 } from "lucide-react";
 import { ROLES, type Role } from "./roles";
 import { HomeIcon } from "../../view/components/icons/HomeIcon";
@@ -83,6 +84,12 @@ export const authenticatedNavItems: NavItem[] = [
     to: "/workflows",
     icon: WorkflowIcon,
     roles: [ROLES.ADMIN],
+  },
+  {
+    label: "Ordens de Serviço",
+    to: "/service-orders",
+    icon: ClipboardList,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
   },
 ];
 

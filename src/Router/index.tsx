@@ -26,6 +26,9 @@ import { ServicesPage } from "../view/pages/Services";
 import { WorkflowsPage } from "../view/pages/Workflows";
 import { WorkflowFormPage } from "../view/pages/WorkflowForm";
 import { WorkflowDetailPage } from "../view/pages/WorkflowDetail";
+import { ServiceOrdersPage } from "../view/pages/ServiceOrders";
+import { ServiceOrderFormPage } from "../view/pages/ServiceOrderForm";
+import { ServiceOrderDetailPage } from "../view/pages/ServiceOrderDetail";
 
 export function Router() {
   return (
@@ -79,6 +82,12 @@ export function Router() {
             <Route path="assets/:id" element={<AssetDetailPage />} />
             <Route path="assets/:id/edit" element={<AssetFormPage />} />
             <Route path="report-jobs" element={<ReportJobsPage />} />
+            <Route path="service-orders" element={<ServiceOrdersPage />} />
+            <Route path="service-orders/new" element={<ServiceOrderFormPage />} />
+            <Route
+              path="service-orders/:id"
+              element={<ServiceOrderDetailPage />}
+            />
           </Route>
         </Route>
 

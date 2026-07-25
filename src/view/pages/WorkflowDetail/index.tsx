@@ -6,7 +6,7 @@ import { ROLE_LABELS } from "../../../app/config/roles";
 import { useWorkflowDetailController } from "./useWorkflowDetailController";
 
 export function WorkflowDetailPage() {
-  const { workflow, isLoading, orderedStates, stateNameByKey, handleBack } =
+  const { workflow, isLoading, orderedStates, stateNameById, handleBack } =
     useWorkflowDetailController();
 
   if (isLoading || !workflow) {
@@ -56,8 +56,6 @@ export function WorkflowDetailPage() {
                   </span>
                 </div>
 
-                <p className="text-xs text-gray-500">key: {state.key}</p>
-
                 <div className="flex items-center gap-2 flex-wrap pt-1">
                   {state.category && (
                     <span className="text-xs px-2 py-0.5 rounded-full bg-gray-200 text-gray-700">
@@ -96,9 +94,11 @@ export function WorkflowDetailPage() {
                 className="bg-white rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               >
                 <span className="text-gray-800 font-medium">
-                  {stateNameByKey.get(transition.fromKey) ?? transition.fromKey}
+                  {stateNameById.get(transition.fromStateId) ??
+                    transition.fromStateId}
                   {" → "}
-                  {stateNameByKey.get(transition.toKey) ?? transition.toKey}
+                  {stateNameById.get(transition.toStateId) ??
+                    transition.toStateId}
                 </span>
 
                 <div className="flex items-center gap-2 flex-wrap">
