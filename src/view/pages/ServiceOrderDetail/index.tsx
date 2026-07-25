@@ -79,6 +79,13 @@ export function ServiceOrderDetailPage() {
           <p className="text-sm text-gray-500">{serviceOrder.service.name}</p>
         </div>
 
+        <div className="flex items-center gap-2 flex-wrap">
+          <p className="font-bold">Protocolo: </p>
+          <span className="py-1 rounded-full bg-gray-200 text-gray-800">
+            <p className="font-semibold px-3">{serviceOrder.protocol}</p>
+          </span>
+        </div>
+
         <div className="flex items-center gap-2">
           <Button type="button" variant="ghost" onClick={handleOpenAssignModal}>
             <div className="flex items-center gap-1">

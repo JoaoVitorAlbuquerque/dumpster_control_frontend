@@ -1,7 +1,7 @@
-import { UserIcon } from "../../../components/icons/UserIcon";
+import type { ServiceOrder } from "../../../../app/entities/ServiceOrder";
 import { cn } from "../../../../app/utils/cn";
 import { formatDate } from "../../../../app/utils/formatDate";
-import type { ServiceOrder } from "../../../../app/entities/ServiceOrder";
+import { UserIcon } from "../../../components/icons/UserIcon";
 
 interface ServiceOrderCardProps {
   order: ServiceOrder;
@@ -19,6 +19,12 @@ export function ServiceOrderCard({ order, onClick }: ServiceOrderCardProps) {
         <span className="font-medium text-gray-800 text-sm">
           {order.requesterName}
         </span>
+
+        <div className="flex items-center gap-2 flex-wrap text-xs">
+          <span className="py-1 rounded-full bg-gray-200 text-gray-800">
+            <p className="font-semibold px-3">{order.protocol}</p>
+          </span>
+        </div>
 
         {order.priority && (
           <span

@@ -6,6 +6,7 @@ import {
   Wrench,
   Workflow as WorkflowIcon,
   ClipboardList,
+  Building2,
 } from "lucide-react";
 import { ROLES, type Role } from "./roles";
 import { HomeIcon } from "../../view/components/icons/HomeIcon";
@@ -95,6 +96,12 @@ export const authenticatedNavItems: NavItem[] = [
 
 export const publicNavItems: NavItem[] = [
   { label: "Solicitar Caçamba", to: "/", icon: SquarePlusIcon, roles: [] },
+  {
+    label: "Portal de Serviços",
+    to: "/portal",
+    icon: Building2,
+    roles: [],
+  },
   {
     label: "Consultar Protocolo",
     to: "/consult-protocol",

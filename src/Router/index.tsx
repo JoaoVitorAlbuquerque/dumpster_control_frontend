@@ -29,6 +29,10 @@ import { WorkflowDetailPage } from "../view/pages/WorkflowDetail";
 import { ServiceOrdersPage } from "../view/pages/ServiceOrders";
 import { ServiceOrderFormPage } from "../view/pages/ServiceOrderForm";
 import { ServiceOrderDetailPage } from "../view/pages/ServiceOrderDetail";
+import { PortalCatalog } from "../view/pages/PortalCatalog";
+import { PortalServiceOrderForm } from "../view/pages/PortalServiceOrderForm";
+import { PortalTrack } from "../view/pages/PortalTrack";
+import { PortalProtocol } from "../view/pages/PortalProtocol";
 
 export function Router() {
   return (
@@ -47,6 +51,16 @@ export function Router() {
             <Route
               path="/request/success/:protocol/:activity"
               element={<RequestSuccess />}
+            />
+            <Route path="/portal" element={<PortalCatalog />} />
+            <Route
+              path="/portal/solicitar/:serviceId"
+              element={<PortalServiceOrderForm />}
+            />
+            <Route path="/portal/acompanhar" element={<PortalTrack />} />
+            <Route
+              path="/portal/protocolo/:protocol"
+              element={<PortalProtocol />}
             />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

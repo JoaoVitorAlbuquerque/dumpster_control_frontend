@@ -30,6 +30,7 @@ export interface ServiceOrder {
   latitude?: number;
   longitude?: number;
   priority?: ServiceOrderPriority;
+  protocol?: string;
   description?: string;
   assignedTo?: { id: string; name: string };
   currentState: ServiceOrderStateSummary;
