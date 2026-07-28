@@ -7,6 +7,7 @@ import {
   Workflow as WorkflowIcon,
   ClipboardList,
   Building2,
+  Landmark,
 } from "lucide-react";
 import { ROLES, type Role } from "./roles";
 import { HomeIcon } from "../../view/components/icons/HomeIcon";
@@ -91,6 +92,12 @@ export const authenticatedNavItems: NavItem[] = [
     to: "/service-orders",
     icon: ClipboardList,
     roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Prefeituras",
+    to: "/tenants",
+    icon: Landmark,
+    roles: [ROLES.SUPER_ADMIN],
   },
 ];
 

@@ -33,6 +33,7 @@ import { PortalCatalog } from "../view/pages/PortalCatalog";
 import { PortalServiceOrderForm } from "../view/pages/PortalServiceOrderForm";
 import { PortalTrack } from "../view/pages/PortalTrack";
 import { PortalProtocol } from "../view/pages/PortalProtocol";
+import { TenantsPage } from "../view/pages/Tenants";
 
 export function Router() {
   return (
@@ -112,6 +113,12 @@ export function Router() {
         >
           <Route element={<WrappedScreen />}>
             <Route path="users" element={<h1>Admin Users</h1>} />
+          </Route>
+        </Route>
+
+        <Route element={<AuthGuard isPrivate roles={[ROLES.SUPER_ADMIN]} />}>
+          <Route element={<WrappedScreen />}>
+            <Route path="tenants" element={<TenantsPage />} />
           </Route>
         </Route>
 
