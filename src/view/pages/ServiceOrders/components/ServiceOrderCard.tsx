@@ -1,3 +1,4 @@
+import { Truck } from "lucide-react";
 import type { ServiceOrder } from "../../../../app/entities/ServiceOrder";
 import { cn } from "../../../../app/utils/cn";
 import { formatDate } from "../../../../app/utils/formatDate";
@@ -40,6 +41,13 @@ export function ServiceOrderCard({ order, onClick }: ServiceOrderCardProps) {
 
       {order.address && (
         <p className="text-xs text-gray-500 truncate">{order.address}</p>
+      )}
+
+      {order.asset && (
+        <p className="text-xs text-gray-600 truncate flex items-center gap-1">
+          <Truck className="w-3 h-3 shrink-0" />
+          {order.asset.code} — {order.asset.name}
+        </p>
       )}
 
       <div className="flex items-center justify-between text-xs text-gray-500 pt-1 border-t border-gray-100">

@@ -3,8 +3,19 @@ export interface Service {
   code: string;
   name: string;
   description?: string;
-  category?: string;
+  /**
+   * Rótulo livre de agrupamento na tela (ex.: "Limpeza urbana").
+   * Não confundir com `assetCategoryId` — antigo `category`.
+   */
+  group?: string;
   workflowId?: string;
+  /**
+   * Categoria de ativo que o serviço consome. Restringe quais ativos podem ser
+   * atribuídos à OS (a categoria carrega o tipo). `null` = qualquer ativo livre.
+   */
+  assetCategoryId?: string | null;
+  /** Se `true`, a OS não avança para `IN_PROGRESS` sem ativo atribuído. */
+  requiresAsset?: boolean;
   allowsCitizenRequest: boolean;
   isActive: boolean;
   createdAt: string;

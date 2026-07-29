@@ -14,8 +14,13 @@ export function ServiceOrderFormPage() {
     control,
     errors,
     handleSubmit,
+    handleServiceChange,
     isLoading,
     serviceOptions,
+    assetOptions,
+    isLoadingAssets,
+    hasService,
+    requiresAsset,
   } = useServiceOrderFormController();
 
   return (
@@ -37,7 +42,7 @@ export function ServiceOrderFormPage() {
             render={({ field: { onChange, value } }) => (
               <Select
                 placeholder="Serviço *"
-                onChange={onChange}
+                onChange={(next) => handleServiceChange(next, onChange)}
                 value={value}
                 error={errors.serviceId?.message}
                 options={serviceOptions}
@@ -73,6 +78,35 @@ export function ServiceOrderFormPage() {
             Digite apenas o endereço — as coordenadas são localizadas
             automaticamente após a abertura da OS.
           </p>
+
+          {hasService && (
+            <>
+              <Controller
+                control={control}
+                name="assetId"
+                render={({ field: { onChange, value } }) => (
+                  <Select
+                    placeholder={
+                      isLoadingAssets
+                        ? "Carregando ativos disponíveis..."
+                        : "Ativo (opcional — pode atribuir depois)"
+                    }
+                    onChange={onChange}
+                    value={value}
+                    options={assetOptions}
+                  />
+                )}
+              />
+
+              {!isLoadingAssets && assetOptions.length === 0 && (
+                <p className="text-xs text-gray-500">
+                  Nenhum ativo disponível para este serviço no momento.
+                  {requiresAsset &&
+                    " Este serviço exige um ativo para iniciar a execução."}
+                </p>
+              )}
+            </>
+          )}
 
           <Controller
             control={control}

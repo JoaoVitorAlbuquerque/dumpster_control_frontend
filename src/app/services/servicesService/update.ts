@@ -4,7 +4,10 @@ export interface UpdateServiceParams {
   id: string;
   name?: string;
   description?: string;
-  category?: string;
+  /** Rótulo de agrupamento na tela (antigo `category`). */
+  group?: string;
+  assetCategoryId?: string;
+  requiresAsset?: boolean;
   allowsCitizenRequest?: boolean;
   isActive?: boolean;
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { serviceOrdersService } from "../../../../../app/services/serviceOrdersService";
-import { getApiErrorMessage } from "../../../../../app/utils/getApiErrorMessage";
+import { getAssetErrorMessage } from "../../../../../app/utils/getAssetErrorMessage";
 
 export function useTransitionServiceOrderModalController(
   orderId: string,
@@ -34,7 +34,8 @@ export function useTransitionServiceOrderModalController(
       toast.success("Status atualizado com sucesso!");
       onClose();
     } catch (error) {
-      toast.error(getApiErrorMessage(error, "Erro ao avançar o status."));
+      // Cobre o 400 de "serviço exige ativo" ao entrar em execução.
+      toast.error(getAssetErrorMessage(error));
     }
   }
 

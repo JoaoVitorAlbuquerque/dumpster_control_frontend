@@ -1,4 +1,7 @@
-import type { ServiceOrderPriority } from "./ServiceOrder";
+import type {
+  ServiceOrderAsset,
+  ServiceOrderPriority,
+} from "./ServiceOrder";
 import type { WorkflowStateCategory } from "./Workflow";
 
 /**
@@ -16,6 +19,7 @@ export interface ServiceOrderMapPoint {
   lng: number;
   insideCity: boolean | null;
   service: { id: string; name: string };
+  asset: ServiceOrderAsset | null;
   status: string | null;
   statusCategory: WorkflowStateCategory | null;
   priority: ServiceOrderPriority;

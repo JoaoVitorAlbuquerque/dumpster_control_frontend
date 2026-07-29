@@ -54,7 +54,8 @@ export function ServicesPage() {
               <TableRow>
                 <TableHead>Código</TableHead>
                 <TableHead>Nome</TableHead>
-                <TableHead>Categoria</TableHead>
+                <TableHead>Agrupamento</TableHead>
+                <TableHead>Exige ativo</TableHead>
                 <TableHead>Portal do cidadão</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Ações</TableHead>
@@ -68,7 +69,8 @@ export function ServicesPage() {
                     {service.code}
                   </TableCell>
                   <TableCell>{service.name}</TableCell>
-                  <TableCell>{service.category || "-"}</TableCell>
+                  <TableCell>{service.group || "-"}</TableCell>
+                  <TableCell>{service.requiresAsset ? "Sim" : "Não"}</TableCell>
                   <TableCell>
                     {service.allowsCitizenRequest ? "Sim" : "Não"}
                   </TableCell>
@@ -136,7 +138,8 @@ export function ServicesPage() {
               </div>
 
               <p className="text-sm text-gray-600">
-                {service.category || "Sem categoria"} · Portal do cidadão:{" "}
+                {service.group || "Sem agrupamento"} · Exige ativo:{" "}
+                {service.requiresAsset ? "Sim" : "Não"} · Portal do cidadão:{" "}
                 {service.allowsCitizenRequest ? "Sim" : "Não"}
               </p>
 

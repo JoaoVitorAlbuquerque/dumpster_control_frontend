@@ -12,6 +12,11 @@ export interface CreateServiceOrderParams {
    * Não envie coordenadas.
    */
   address?: string;
+  /**
+   * Opcional: pode ser atribuído depois, antes da execução. Use
+   * `GET /services/:id/available-assets` para listar os elegíveis.
+   */
+  assetId?: string;
   priority?: ServiceOrderPriority;
   description?: string;
 }

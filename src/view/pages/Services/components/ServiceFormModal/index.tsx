@@ -21,6 +21,7 @@ export function ServiceFormModal({ onClose, service }: ServiceFormModalProps) {
     isLoading,
     isEditing,
     workflowOptions,
+    assetCategoryOptions,
   } = useServiceFormModalController(onClose, service);
 
   return (
@@ -50,7 +51,23 @@ export function ServiceFormModal({ onClose, service }: ServiceFormModalProps) {
             />
           </div>
 
-          <Input placeholder="Categoria" {...register("category")} />
+          <Input
+            placeholder="Agrupamento na tela (ex.: Limpeza urbana)"
+            {...register("group")}
+          />
+
+          <Controller
+            control={control}
+            name="assetCategoryId"
+            render={({ field: { onChange, value } }) => (
+              <Select
+                placeholder="Categoria de ativo (qualquer um se vazio)"
+                onChange={onChange}
+                value={value}
+                options={assetCategoryOptions}
+              />
+            )}
+          />
 
           <Controller
             control={control}
@@ -74,6 +91,15 @@ export function ServiceFormModal({ onClose, service }: ServiceFormModalProps) {
           />
 
           <label className="flex items-center gap-2 text-sm text-gray-700 pt-1">
+            <input
+              type="checkbox"
+              className="w-4 h-4 accent-teal-600"
+              {...register("requiresAsset")}
+            />
+            Exige ativo para iniciar a execução
+          </label>
+
+          <label className="flex items-center gap-2 text-sm text-gray-700">
             <input
               type="checkbox"
               className="w-4 h-4 accent-teal-600"

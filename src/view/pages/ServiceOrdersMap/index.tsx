@@ -131,6 +131,12 @@ export function ServiceOrdersMapPage() {
                   {selected.service.name}
                 </div>
 
+                {selected.asset && (
+                  <div style={{ fontSize: 12 }}>
+                    Ativo: {selected.asset.code} — {selected.asset.name}
+                  </div>
+                )}
+
                 {selected.status && (
                   <div style={{ fontSize: 12 }}>Status: {selected.status}</div>
                 )}

@@ -51,9 +51,9 @@ export function PortalCatalog() {
             className="bg-white rounded-xl p-5 shadow-sm flex flex-col gap-3"
           >
             <div className="flex-1 space-y-1">
-              {service.category && (
+              {service.group && (
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">
-                  {service.category}
+                  {service.group}
                 </span>
               )}
 

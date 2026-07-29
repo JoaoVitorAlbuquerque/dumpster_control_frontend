@@ -6,14 +6,18 @@ import toast from "react-hot-toast";
 import type { Service } from "../../../../../app/entities/Service";
 import { servicesService } from "../../../../../app/services/servicesService";
 import { useWorkflows } from "../../../../../app/hooks/useWorkflows";
+import { useAssetCategories } from "../../../../../app/hooks/useAssetCategories";
+import { ASSET_KIND_LABELS } from "../../../../../app/config/assetOptions";
 import { getApiErrorMessage } from "../../../../../app/utils/getApiErrorMessage";
 
 const schema = z.object({
   code: z.string().nonempty("Código é obrigatório"),
   name: z.string().nonempty("Nome é obrigatório"),
   description: z.string().optional(),
-  category: z.string().optional(),
+  group: z.string().optional(),
   workflowId: z.string().optional(),
+  assetCategoryId: z.string().optional(),
+  requiresAsset: z.boolean().optional(),
   allowsCitizenRequest: z.boolean().optional(),
   isActive: z.boolean().optional(),
 });
@@ -26,6 +30,7 @@ export function useServiceFormModalController(
 ) {
   const isEditing = !!service;
   const { workflows } = useWorkflows();
+  const { categories } = useAssetCategories();
 
   const {
     register,
@@ -39,8 +44,10 @@ export function useServiceFormModalController(
       code: service?.code ?? "",
       name: service?.name ?? "",
       description: service?.description ?? "",
-      category: service?.category ?? "",
+      group: service?.group ?? "",
       workflowId: service?.workflowId ?? "",
+      assetCategoryId: service?.assetCategoryId ?? "",
+      requiresAsset: service?.requiresAsset ?? false,
       allowsCitizenRequest: service?.allowsCitizenRequest ?? false,
       isActive: service?.isActive ?? true,
     },
@@ -56,13 +63,19 @@ export function useServiceFormModalController(
           [
             "name",
             "description",
-            "category",
+            "group",
+            "requiresAsset",
             "allowsCitizenRequest",
             "isActive",
           ] as const
         ).forEach((key) => {
           if (dirtyFields?.[key]) patch[key] = data[key];
         });
+
+        // Só vai no PATCH quando escolhida — a API espera um UUID válido.
+        if (dirtyFields?.assetCategoryId && data.assetCategoryId) {
+          patch.assetCategoryId = data.assetCategoryId;
+        }
 
         return servicesService.update({ id: service.id, ...patch });
       }
@@ -71,8 +84,10 @@ export function useServiceFormModalController(
         code: data.code,
         name: data.name,
         description: data.description,
-        category: data.category,
+        group: data.group,
         workflowId: data.workflowId || undefined,
+        assetCategoryId: data.assetCategoryId || undefined,
+        requiresAsset: data.requiresAsset,
         allowsCitizenRequest: data.allowsCitizenRequest,
       });
     },
@@ -101,6 +116,12 @@ export function useServiceFormModalController(
     label: workflow.isDefault ? `${workflow.name} (padrão)` : workflow.name,
   }));
 
+  // A categoria carrega o tipo, então mostramos os dois no rótulo.
+  const assetCategoryOptions = categories.map((category) => ({
+    value: category.id,
+    label: `${category.name} (${ASSET_KIND_LABELS[category.kind]})`,
+  }));
+
   return {
     register,
     control,
@@ -109,5 +130,6 @@ export function useServiceFormModalController(
     isLoading,
     isEditing,
     workflowOptions,
+    assetCategoryOptions,
   };
 }

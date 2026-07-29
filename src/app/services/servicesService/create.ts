@@ -5,8 +5,11 @@ export interface CreateServiceParams {
   code: string;
   name: string;
   description?: string;
-  category?: string;
+  /** Rótulo de agrupamento na tela (antigo `category`). */
+  group?: string;
   workflowId?: string;
+  assetCategoryId?: string;
+  requiresAsset?: boolean;
   allowsCitizenRequest?: boolean;
 }
 

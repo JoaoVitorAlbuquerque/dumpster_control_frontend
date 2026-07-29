@@ -1,5 +1,15 @@
+import type { AssetKind, AssetStatus } from "./Asset";
 import type { GeocodeFields } from "./Geocode";
 import type { WorkflowStateCategory } from "./Workflow";
+
+/** Ativo que atende a OS, como devolvido em findAll/findOne/map. */
+export interface ServiceOrderAsset {
+  id: string;
+  code: string;
+  name: string;
+  kind: AssetKind;
+  status: AssetStatus;
+}
 
 export type ServiceOrderPriority = "LOW" | "HIGH";
 
@@ -33,6 +43,12 @@ export interface ServiceOrder extends GeocodeFields {
   protocol?: string;
   description?: string;
   assignedTo?: { id: string; name: string };
+  /**
+   * Permanece preenchido depois que a OS finaliza — é o histórico de qual ativo
+   * atendeu. O ativo em si volta a `AVAILABLE`, o que é esperado.
+   */
+  assetId?: string | null;
+  asset?: ServiceOrderAsset | null;
   currentState: ServiceOrderStateSummary;
   completedAt?: string;
   createdAt: string;

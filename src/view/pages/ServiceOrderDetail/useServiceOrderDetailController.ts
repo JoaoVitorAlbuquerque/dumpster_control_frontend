@@ -1,9 +1,13 @@
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import { useServiceOrder } from "../../../app/hooks/useServiceOrder";
 import { useService } from "../../../app/hooks/useService";
 import { useWorkflow } from "../../../app/hooks/useWorkflow";
 import { useAuth } from "../../../app/hooks/useAuth";
+import { serviceOrdersService } from "../../../app/services/serviceOrdersService";
+import { getAssetErrorMessage } from "../../../app/utils/getAssetErrorMessage";
 
 export interface ValidTransition {
   toStateId: string;
@@ -21,6 +25,24 @@ export function useServiceOrderDetailController() {
 
   const [isAssignModalOpen, setIsAssignModalOpen] = useState(false);
   const [isTransitionModalOpen, setIsTransitionModalOpen] = useState(false);
+  const [isAssetModalOpen, setIsAssetModalOpen] = useState(false);
+
+  const queryClient = useQueryClient();
+  const { isPending: isRemovingAsset, mutateAsync: removeAssetAsync } =
+    useMutation({
+      mutationFn: async () => serviceOrdersService.removeAsset(id!),
+    });
+
+  async function handleRemoveAsset() {
+    try {
+      await removeAssetAsync();
+
+      queryClient.invalidateQueries({ queryKey: ["service-orders"] });
+      toast.success("Ativo removido da OS.");
+    } catch (error) {
+      toast.error(getAssetErrorMessage(error));
+    }
+  }
 
   const currentStateId = serviceOrder?.currentState.id;
 
@@ -64,15 +86,23 @@ export function useServiceOrderDetailController() {
 
   return {
     id: id!,
+    serviceId: serviceOrder?.service.id,
     serviceOrder,
     isLoading: isLoadingOrder,
     validTransitions,
+    /** Quando `true`, a OS não avança para execução sem ativo. */
+    requiresAsset: service?.requiresAsset ?? false,
     isAssignModalOpen,
     handleOpenAssignModal,
     handleCloseAssignModal,
     isTransitionModalOpen,
     handleOpenTransitionModal,
     handleCloseTransitionModal,
+    isAssetModalOpen,
+    handleOpenAssetModal: () => setIsAssetModalOpen(true),
+    handleCloseAssetModal: () => setIsAssetModalOpen(false),
+    handleRemoveAsset,
+    isRemovingAsset,
     handleBack,
   };
 }

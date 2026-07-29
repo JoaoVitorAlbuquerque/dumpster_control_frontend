@@ -1,11 +1,13 @@
 import z from "zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { serviceOrdersService } from "../../../app/services/serviceOrdersService";
 import { useServices } from "../../../app/hooks/useServices";
+import { useAvailableAssets } from "../../../app/hooks/useAvailableAssets";
+import { ASSET_KIND_LABELS } from "../../../app/config/assetOptions";
 import { getApiErrorMessage } from "../../../app/utils/getApiErrorMessage";
 
 const schema = z.object({
@@ -15,6 +17,7 @@ const schema = z.object({
   requesterCpf: z.string().optional(),
   requesterEmail: z.string().optional(),
   address: z.string().optional(),
+  assetId: z.string().optional(),
   priority: z.enum(["LOW", "HIGH"]).optional(),
   description: z.string().optional(),
 });
@@ -34,11 +37,22 @@ export function useServiceOrderFormController() {
   const {
     register,
     control,
+    resetField,
     handleSubmit: hookFormSubmit,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
+
+  // A lista de ativos elegíveis depende do serviço escolhido.
+  const serviceId = useWatch({ control, name: "serviceId" });
+  const { assets, isLoading: isLoadingAssets } = useAvailableAssets(serviceId);
+
+  function handleServiceChange(value: string, onChange: (v: string) => void) {
+    onChange(value);
+    // O ativo antigo pode não pertencer à categoria do novo serviço.
+    resetField("assetId", { defaultValue: "" });
+  }
 
   const { isPending: isLoading, mutateAsync } = useMutation({
     mutationFn: async (data: FormData) => {
@@ -49,6 +63,7 @@ export function useServiceOrderFormController() {
         requesterCpf: data.requesterCpf,
         requesterEmail: data.requesterEmail,
         address: data.address,
+        assetId: data.assetId || undefined,
         priority: data.priority,
         description: data.description,
       });
@@ -72,12 +87,24 @@ export function useServiceOrderFormController() {
     label: service.name,
   }));
 
+  const assetOptions = assets.map((asset) => ({
+    value: asset.id,
+    label: `${asset.code} — ${asset.name} (${ASSET_KIND_LABELS[asset.kind]})`,
+  }));
+
+  const selectedService = services.find((item) => item.id === serviceId);
+
   return {
     register,
     control,
     errors,
     handleSubmit,
+    handleServiceChange,
     isLoading,
     serviceOptions,
+    assetOptions,
+    isLoadingAssets,
+    hasService: !!serviceId,
+    requiresAsset: selectedService?.requiresAsset ?? false,
   };
 }

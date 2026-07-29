@@ -1,7 +1,11 @@
+/**
+ * Catálogo público. O backend seleciona apenas estes campos
+ * (`listCitizenServices`) — não devolve `code`.
+ */
 export interface PublicService {
   id: string;
-  code: string;
   name: string;
-  description?: string;
-  category?: string;
+  description?: string | null;
+  /** Rótulo de agrupamento na tela (antigo `category`). */
+  group?: string | null;
 }

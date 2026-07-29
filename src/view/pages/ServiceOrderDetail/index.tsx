@@ -1,9 +1,14 @@
-import { ArrowLeft, ArrowRightCircle, UserPlus } from "lucide-react";
+import { ArrowLeft, ArrowRightCircle, Truck, UserPlus } from "lucide-react";
 import { cn } from "../../../app/utils/cn";
 import { formatDate } from "../../../app/utils/formatDate";
+import {
+  ASSET_KIND_LABELS,
+  ASSET_STATUS_LABELS,
+} from "../../../app/config/assetOptions";
 import { Button } from "../../components/Button";
 import { GeocodeStatusPanel } from "../../components/GeocodeStatusPanel";
 import { Spinner } from "../../components/Spinner";
+import { AssetServiceOrderModal } from "./components/AssetServiceOrderModal";
 import { AssignServiceOrderModal } from "./components/AssignServiceOrderModal";
 import { ServiceOrderTimeline } from "./components/ServiceOrderTimeline";
 import { TransitionServiceOrderModal } from "./components/TransitionServiceOrderModal";
@@ -30,6 +35,13 @@ export function ServiceOrderDetailPage() {
     isTransitionModalOpen,
     handleOpenTransitionModal,
     handleCloseTransitionModal,
+    serviceId,
+    requiresAsset,
+    isAssetModalOpen,
+    handleOpenAssetModal,
+    handleCloseAssetModal,
+    handleRemoveAsset,
+    isRemovingAsset,
     handleBack,
   } = useServiceOrderDetailController();
 
@@ -124,6 +136,65 @@ export function ServiceOrderDetailPage() {
         </div>
 
         <div>
+          <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
+            <h2 className="text-lg font-bold text-gray-800">Ativo</h2>
+
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={handleOpenAssetModal}
+              >
+                <div className="flex items-center gap-1">
+                  <Truck className="w-4 h-4" />
+                  <span>{serviceOrder.asset ? "Trocar" : "Atribuir"}</span>
+                </div>
+              </Button>
+
+              {serviceOrder.asset && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleRemoveAsset}
+                  isLoading={isRemovingAsset}
+                  disabled={isRemovingAsset}
+                >
+                  Remover
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {serviceOrder.asset ? (
+            <div className="bg-white rounded-xl p-4 space-y-1">
+              <p className="font-semibold text-gray-800">
+                {serviceOrder.asset.code} — {serviceOrder.asset.name}
+              </p>
+
+              <p className="text-sm text-gray-600">
+                {ASSET_KIND_LABELS[serviceOrder.asset.kind]} ·{" "}
+                {ASSET_STATUS_LABELS[serviceOrder.asset.status]}
+              </p>
+
+              {serviceOrder.currentState.isFinal && (
+                <p className="text-xs text-gray-500">
+                  A OS está finalizada — o ativo já foi liberado, mas fica
+                  registrado como quem atendeu.
+                </p>
+              )}
+            </div>
+          ) : (
+            <div className="bg-white rounded-xl p-4">
+              <p className="text-sm text-gray-500">
+                Nenhum ativo atribuído.
+                {requiresAsset &&
+                  " Este serviço exige um ativo antes de iniciar a execução."}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div>
           <h2 className="text-lg font-bold text-gray-800 mb-2">Endereço</h2>
           <GeocodeStatusPanel
             address={serviceOrder.address}
@@ -153,6 +224,15 @@ export function ServiceOrderDetailPage() {
           orderId={id}
           validTransitions={validTransitions}
           onClose={handleCloseTransitionModal}
+        />
+      )}
+
+      {isAssetModalOpen && serviceId && (
+        <AssetServiceOrderModal
+          orderId={id}
+          serviceId={serviceId}
+          isReplacing={!!serviceOrder.asset}
+          onClose={handleCloseAssetModal}
         />
       )}
     </div>
