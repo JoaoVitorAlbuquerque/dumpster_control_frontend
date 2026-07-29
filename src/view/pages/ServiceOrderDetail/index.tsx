@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRightCircle, UserPlus } from "lucide-react";
 import { cn } from "../../../app/utils/cn";
 import { formatDate } from "../../../app/utils/formatDate";
 import { Button } from "../../components/Button";
+import { GeocodeStatusPanel } from "../../components/GeocodeStatusPanel";
 import { Spinner } from "../../components/Spinner";
 import { AssignServiceOrderModal } from "./components/AssignServiceOrderModal";
 import { ServiceOrderTimeline } from "./components/ServiceOrderTimeline";
@@ -110,9 +111,6 @@ export function ServiceOrderDetailPage() {
           <Field label="Contato" value={serviceOrder.requesterContact} />
           <Field label="CPF" value={serviceOrder.requesterCpf} />
           <Field label="E-mail" value={serviceOrder.requesterEmail} />
-          <Field label="Endereço" value={serviceOrder.address} />
-          <Field label="Latitude" value={serviceOrder.latitude} />
-          <Field label="Longitude" value={serviceOrder.longitude} />
           <Field label="Atribuído a" value={serviceOrder.assignedTo?.name} />
           <Field
             label="Concluído em"
@@ -123,6 +121,18 @@ export function ServiceOrderDetailPage() {
             }
           />
           <Field label="Descrição" value={serviceOrder.description} />
+        </div>
+
+        <div>
+          <h2 className="text-lg font-bold text-gray-800 mb-2">Endereço</h2>
+          <GeocodeStatusPanel
+            address={serviceOrder.address}
+            addressFormatted={serviceOrder.addressFormatted}
+            geocodeStatus={serviceOrder.geocodeStatus}
+            geocodeError={serviceOrder.geocodeError}
+            insideCity={serviceOrder.insideCity}
+            failureHint="Abra uma nova OS com o endereço corrigido."
+          />
         </div>
 
         <div>

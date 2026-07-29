@@ -94,6 +94,12 @@ export const authenticatedNavItems: NavItem[] = [
     roles: [ROLES.ADMIN, ROLES.OPERATOR],
   },
   {
+    label: "Mapa de OS",
+    to: "/service-orders/map",
+    icon: MapPinned,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
     label: "Prefeituras",
     to: "/tenants",
     icon: Landmark,

@@ -3,8 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import { usePublicServiceOrder } from "../../../app/hooks/usePublicServiceOrder";
 import { cn } from "../../../app/utils/cn";
 import { formatDate } from "../../../app/utils/formatDate";
+import { GeocodeStatusPanel } from "../../components/GeocodeStatusPanel";
 import { Spinner } from "../../components/Spinner";
 import { RatingForm } from "./components/RatingForm";
+import { TrackingMap } from "./components/TrackingMap";
 
 const CATEGORY_BADGE_COLOR: Record<string, string> = {
   OPEN: "bg-slate-500",
@@ -74,11 +76,6 @@ export function PortalProtocol() {
               </div>
 
               <div>
-                <p className="text-xs text-gray-500">Endereço</p>
-                <p className="text-gray-800">{tracking.address ?? "-"}</p>
-              </div>
-
-              <div>
                 <p className="text-xs text-gray-500">Aberto em</p>
                 <p className="text-gray-800">
                   {formatDate(new Date(tracking.createdAt))}
@@ -112,6 +109,30 @@ export function PortalProtocol() {
               </div>
             )}
           </div>
+
+          {(tracking.address || tracking.geocodeStatus) && (
+            <div className="bg-white rounded-xl p-4 shadow-sm space-y-3">
+              <h2 className="font-semibold text-gray-800">Endereço</h2>
+
+              <GeocodeStatusPanel
+                address={tracking.address}
+                addressFormatted={tracking.addressFormatted}
+                geocodeStatus={tracking.geocodeStatus}
+                geocodeError={tracking.geocodeError}
+                insideCity={tracking.insideCity}
+              />
+
+              {tracking.geocodeStatus === "DONE" &&
+                tracking.latitude != null &&
+                tracking.longitude != null && (
+                  <TrackingMap
+                    latitude={tracking.latitude}
+                    longitude={tracking.longitude}
+                    title={tracking.addressFormatted ?? tracking.address}
+                  />
+                )}
+            </div>
+          )}
 
           <div className="bg-white rounded-xl p-4 shadow-sm">
             <h2 className="font-semibold text-gray-800 mb-3">Andamento</h2>

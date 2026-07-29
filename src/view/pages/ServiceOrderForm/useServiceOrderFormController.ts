@@ -15,19 +15,11 @@ const schema = z.object({
   requesterCpf: z.string().optional(),
   requesterEmail: z.string().optional(),
   address: z.string().optional(),
-  latitude: z.string().optional(),
-  longitude: z.string().optional(),
   priority: z.enum(["LOW", "HIGH"]).optional(),
   description: z.string().optional(),
 });
 
 type FormData = z.infer<typeof schema>;
-
-function toNumber(value: string | undefined) {
-  if (!value) return undefined;
-  const parsed = Number(value);
-  return Number.isNaN(parsed) ? undefined : parsed;
-}
 
 export const serviceOrderPriorityOptions = [
   { value: "LOW", label: "Baixa" },
@@ -57,8 +49,6 @@ export function useServiceOrderFormController() {
         requesterCpf: data.requesterCpf,
         requesterEmail: data.requesterEmail,
         address: data.address,
-        latitude: toNumber(data.latitude),
-        longitude: toNumber(data.longitude),
         priority: data.priority,
         description: data.description,
       });

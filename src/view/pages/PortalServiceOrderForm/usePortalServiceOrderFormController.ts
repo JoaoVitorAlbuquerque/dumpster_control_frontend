@@ -14,18 +14,10 @@ const schema = z.object({
   cpf: z.string().optional(),
   email: z.string().optional(),
   address: z.string().optional(),
-  latitude: z.string().optional(),
-  longitude: z.string().optional(),
   description: z.string().optional(),
 });
 
 type FormData = z.infer<typeof schema>;
-
-function toNumber(value: string | undefined) {
-  if (!value) return undefined;
-  const parsed = Number(value);
-  return Number.isNaN(parsed) ? undefined : parsed;
-}
 
 export function usePortalServiceOrderFormController() {
   const { serviceId } = useParams<{ serviceId: string }>();
@@ -51,8 +43,6 @@ export function usePortalServiceOrderFormController() {
         cpf: data.cpf,
         email: data.email,
         address: data.address,
-        latitude: toNumber(data.latitude),
-        longitude: toNumber(data.longitude),
         description: data.description,
       });
     },

@@ -7,9 +7,11 @@ export interface CreateServiceOrderParams {
   requesterContact?: string;
   requesterCpf?: string;
   requesterEmail?: string;
+  /**
+   * Só o endereço digitado — o backend geocodifica em background.
+   * Não envie coordenadas.
+   */
   address?: string;
-  latitude?: number;
-  longitude?: number;
   priority?: ServiceOrderPriority;
   description?: string;
 }

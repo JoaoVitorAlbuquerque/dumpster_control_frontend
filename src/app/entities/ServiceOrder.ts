@@ -1,3 +1,4 @@
+import type { GeocodeFields } from "./Geocode";
 import type { WorkflowStateCategory } from "./Workflow";
 
 export type ServiceOrderPriority = "LOW" | "HIGH";
@@ -19,16 +20,15 @@ export interface ServiceOrderEvent {
   createdAt: string;
 }
 
-export interface ServiceOrder {
+export interface ServiceOrder extends GeocodeFields {
   id: string;
   service: { id: string; name: string };
   requesterName: string;
   requesterContact?: string;
   requesterCpf?: string;
   requesterEmail?: string;
+  /** O que o usuário digitou (preservado). */
   address?: string;
-  latitude?: number;
-  longitude?: number;
   priority?: ServiceOrderPriority;
   protocol?: string;
   description?: string;

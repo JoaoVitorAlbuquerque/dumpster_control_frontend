@@ -69,19 +69,10 @@ export function ServiceOrderFormPage() {
 
           <Input placeholder="Endereço" {...register("address")} />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <Input
-              type="number"
-              placeholder="Latitude"
-              {...register("latitude")}
-            />
-
-            <Input
-              type="number"
-              placeholder="Longitude"
-              {...register("longitude")}
-            />
-          </div>
+          <p className="text-xs text-gray-500">
+            Digite apenas o endereço — as coordenadas são localizadas
+            automaticamente após a abertura da OS.
+          </p>
 
           <Controller
             control={control}

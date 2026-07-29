@@ -7,9 +7,11 @@ export interface CreatePublicServiceOrderParams {
   contact?: string;
   cpf?: string;
   email?: string;
+  /**
+   * Só o endereço digitado — o backend geocodifica em background.
+   * Não envie coordenadas.
+   */
   address?: string;
-  latitude?: number;
-  longitude?: number;
   description?: string;
 }
 

@@ -1,3 +1,4 @@
+import type { GeocodeFields, GeocodeStatus } from "./Geocode";
 import type { WorkflowStateCategory } from "./Workflow";
 
 export interface PublicServiceOrderTimelineEntry {
@@ -6,12 +7,13 @@ export interface PublicServiceOrderTimelineEntry {
   note: string | null;
 }
 
-export interface PublicServiceOrderTracking {
+export interface PublicServiceOrderTracking extends GeocodeFields {
   protocol: string;
   service: string;
   status: string;
   statusCategory: WorkflowStateCategory;
   requesterName: string;
+  /** O que o cidadão digitou (preservado). */
   address: string | null;
   scheduledFor: string | null;
   completedAt: string | null;
@@ -24,4 +26,6 @@ export interface PublicServiceOrderTracking {
 export interface CreatePublicServiceOrderResponse {
   protocol: string;
   status: string;
+  address: string | null;
+  geocodeStatus: GeocodeStatus | null;
 }

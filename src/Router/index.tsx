@@ -29,6 +29,7 @@ import { WorkflowDetailPage } from "../view/pages/WorkflowDetail";
 import { ServiceOrdersPage } from "../view/pages/ServiceOrders";
 import { ServiceOrderFormPage } from "../view/pages/ServiceOrderForm";
 import { ServiceOrderDetailPage } from "../view/pages/ServiceOrderDetail";
+import { ServiceOrdersMapPage } from "../view/pages/ServiceOrdersMap";
 import { PortalCatalog } from "../view/pages/PortalCatalog";
 import { PortalServiceOrderForm } from "../view/pages/PortalServiceOrderForm";
 import { PortalTrack } from "../view/pages/PortalTrack";
@@ -98,6 +99,7 @@ export function Router() {
             <Route path="assets/:id/edit" element={<AssetFormPage />} />
             <Route path="report-jobs" element={<ReportJobsPage />} />
             <Route path="service-orders" element={<ServiceOrdersPage />} />
+            <Route path="service-orders/map" element={<ServiceOrdersMapPage />} />
             <Route path="service-orders/new" element={<ServiceOrderFormPage />} />
             <Route
               path="service-orders/:id"

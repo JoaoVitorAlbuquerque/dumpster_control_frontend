@@ -1,4 +1,5 @@
 import type { PublicServiceOrderTracking } from "../../entities/PublicServiceOrder";
+import { toCoordinate } from "../../utils/toCoordinate";
 import { httpClient } from "../httpClient";
 
 export async function getServiceOrderByProtocol(protocol: string) {
@@ -6,5 +7,9 @@ export async function getServiceOrderByProtocol(protocol: string) {
     `/public/service-orders/${protocol}`,
   );
 
-  return data;
+  return {
+    ...data,
+    latitude: toCoordinate(data.latitude),
+    longitude: toCoordinate(data.longitude),
+  };
 }
