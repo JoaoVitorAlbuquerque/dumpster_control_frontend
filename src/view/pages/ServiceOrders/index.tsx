@@ -8,6 +8,7 @@ import { useServiceOrdersPageController } from "./useServiceOrdersPageController
 export function ServiceOrdersPage() {
   const {
     serviceOptions,
+    operatorOptions,
     serviceId,
     setServiceId,
     assignedToId,
@@ -32,13 +33,19 @@ export function ServiceOrdersPage() {
             />
           </div>
 
-          <input
-            type="text"
+          <div className="w-full sm:w-56">
+          <Select
             value={assignedToId}
-            onChange={(event) => setAssignedToId(event.target.value)}
-            placeholder="Filtrar por ID do operador..."
-            className="px-3 py-2 rounded-md border border-gray-300 text-sm outline-none focus:border-gray-500 w-full sm:w-56"
+            onChange={(value) =>
+              setAssignedToId(value === "ALL" ? "" : value)
+            }
+            placeholder="Filtrar por operador"
+            options={[
+              { value: "ALL", label: "Todos os operadores" },
+              ...operatorOptions,
+            ]}
           />
+          </div>
         </div>
 
         <Button

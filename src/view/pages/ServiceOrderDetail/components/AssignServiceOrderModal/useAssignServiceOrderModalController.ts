@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { serviceOrdersService } from "../../../../../app/services/serviceOrdersService";
 import { getApiErrorMessage } from "../../../../../app/utils/getApiErrorMessage";
+import { useAccountOptions } from "../../../../../app/hooks/useAccountOptions";
 
 export function useAssignServiceOrderModalController(
   orderId: string,
@@ -10,6 +11,9 @@ export function useAssignServiceOrderModalController(
 ) {
   const [assignedToId, setAssignedToId] = useState("");
   const queryClient = useQueryClient();
+  const { accounts, isLoading: isLoadingAccounts } = useAccountOptions(
+    "SERVICE_ORDER_ASSIGNEE",
+  );
 
   const { isPending: isLoading, mutateAsync } = useMutation({
     mutationFn: async () =>
@@ -18,7 +22,7 @@ export function useAssignServiceOrderModalController(
 
   async function handleSubmit() {
     if (!assignedToId) {
-      toast.error("Informe o ID do operador.");
+      toast.error("Selecione um operador.");
       return;
     }
 
@@ -37,6 +41,8 @@ export function useAssignServiceOrderModalController(
     assignedToId,
     setAssignedToId,
     isLoading,
+    accounts,
+    isLoadingAccounts,
     handleSubmit,
   };
 }

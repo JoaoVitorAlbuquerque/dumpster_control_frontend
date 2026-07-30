@@ -1,5 +1,5 @@
 import { Modal } from "../../../../components/Modal";
-import { Input } from "../../../../components/Input";
+import { Select } from "../../../../components/Select";
 import { Button } from "../../../../components/Button";
 import { useAssignServiceOrderModalController } from "./useAssignServiceOrderModalController";
 
@@ -12,29 +12,36 @@ export function AssignServiceOrderModal({
   orderId,
   onClose,
 }: AssignServiceOrderModalProps) {
-  const { assignedToId, setAssignedToId, isLoading, handleSubmit } =
-    useAssignServiceOrderModalController(orderId, onClose);
+  const {
+    assignedToId,
+    setAssignedToId,
+    accounts,
+    isLoadingAccounts,
+    isLoading,
+    handleSubmit,
+  } = useAssignServiceOrderModalController(orderId, onClose);
 
   return (
     <Modal title="Atribuir a um operador" open onClose={onClose}>
       <div className="space-y-2">
-        <p className="text-sm text-gray-600">
-          Ainda não há uma busca de operadores disponível — cole aqui o ID
-          (UUID) da conta do operador.
-        </p>
-
-        <Input
-          name="assignedToId"
-          placeholder="ID do operador *"
+        <Select
+          placeholder={
+            isLoadingAccounts ? "Carregando operadores..." : "Operador *"
+          }
           value={assignedToId}
-          onChange={(event) => setAssignedToId(event.target.value)}
+          onChange={setAssignedToId}
+          disabled={isLoadingAccounts}
+          options={accounts.map((account) => ({
+            value: account.id,
+            label: account.name,
+          }))}
         />
       </div>
 
       <Button
         className="w-full mt-8"
         isLoading={isLoading}
-        disabled={isLoading}
+        disabled={isLoading || isLoadingAccounts}
         onClick={handleSubmit}
       >
         Atribuir

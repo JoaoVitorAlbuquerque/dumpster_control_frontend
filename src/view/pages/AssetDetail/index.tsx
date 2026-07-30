@@ -75,7 +75,10 @@ export function AssetDetailPage() {
               <Field label="Categoria" value={asset.category?.name} />
               <Field label="Latitude" value={asset.latitude} />
               <Field label="Longitude" value={asset.longitude} />
-              <Field label="Responsável (ID)" value={asset.responsibleId} />
+              <Field
+                label="Responsável"
+                value={asset.responsible?.name ?? "Não atribuído"}
+              />
               <Field label="Descrição" value={asset.description} />
 
               {asset.vehicle && (

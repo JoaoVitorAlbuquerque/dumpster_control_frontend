@@ -1,7 +1,6 @@
-import { useState, useRef, useEffect } from "react";
+import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NavigateLink } from "./NavigateLink";
-import { useLocation } from "react-router-dom";
 import type { NavItem } from "../../app/config/navigation";
 
 interface MobileMenuProps {
@@ -12,12 +11,6 @@ interface MobileMenuProps {
 export function MobileMenu({ signedIn, navItems }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const location = useLocation();
-
-  // Fecha o menu sempre que a rota mudar
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
 
   const handleOutsideClick = (e: React.MouseEvent) => {
     if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
@@ -26,8 +19,13 @@ export function MobileMenu({ signedIn, navItems }: MobileMenuProps) {
   };
 
   return (
-    <div className="md:hidden">
-      <button onClick={() => setOpen(!open)}>
+    <div className="xl:hidden">
+      <button
+        type="button"
+        aria-label={open ? "Fechar menu" : "Abrir menu"}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
         {open ? <X size={28} /> : <Menu size={28} />}
       </button>
 
@@ -39,13 +37,19 @@ export function MobileMenu({ signedIn, navItems }: MobileMenuProps) {
             onClick={(e) => e.stopPropagation()}
           >
             {navItems.map((item) => (
-              <NavigateLink key={item.to} linkTo={item.to}>
+              <NavigateLink
+                key={item.to}
+                linkTo={item.to}
+                onClick={() => setOpen(false)}
+              >
                 {item.label}
               </NavigateLink>
             ))}
 
             {!signedIn && (
-              <NavigateLink linkTo="/login">Log-in</NavigateLink>
+              <NavigateLink linkTo="/login" onClick={() => setOpen(false)}>
+                Log-in
+              </NavigateLink>
             )}
           </div>
         </div>

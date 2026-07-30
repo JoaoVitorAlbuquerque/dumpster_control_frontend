@@ -11,6 +11,8 @@ import type { Asset } from "../../../../app/entities/Asset";
 import type { AssetCategory } from "../../../../app/entities/AssetCategory";
 import { AssetKindFields } from "./AssetKindFields";
 import { useAssetFormController } from "../useAssetFormController";
+import { useAccountOptions } from "../../../../app/hooks/useAccountOptions";
+import { ROLE_LABELS } from "../../../../app/config/roles";
 
 interface AssetFormBodyProps {
   id: string | undefined;
@@ -27,6 +29,9 @@ export function AssetFormBody({
 }: AssetFormBodyProps) {
   const { register, control, errors, handleSubmit, isLoading, kind } =
     useAssetFormController(id, isEditing, asset);
+  const { accounts, isLoading: isLoadingAccounts } = useAccountOptions(
+    "ASSET_RESPONSIBLE",
+  );
 
   const categoryOptions = categories
     .filter((category) => category.kind === kind)
@@ -119,9 +124,25 @@ export function AssetFormBody({
             />
           </div>
 
-          <Input
-            placeholder="Responsável (ID)"
-            {...register("responsibleId")}
+          <Controller
+            control={control}
+            name="responsibleId"
+            render={({ field: { onChange, value } }) => (
+              <Select
+                placeholder={
+                  isLoadingAccounts
+                    ? "Carregando responsáveis..."
+                    : "Responsável"
+                }
+                onChange={onChange}
+                value={value}
+                disabled={isLoadingAccounts}
+                options={accounts.map((account) => ({
+                  value: account.id,
+                  label: `${account.name} — ${ROLE_LABELS[account.role]}`,
+                }))}
+              />
+            )}
           />
 
           <AssetKindFields kind={kind} register={register} />

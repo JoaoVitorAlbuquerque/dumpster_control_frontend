@@ -20,15 +20,15 @@ export function WrappedScreen() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
-      <header className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-8 py-3">
+      <header className="w-full bg-white shadow-md">
+        <div className="mx-auto flex w-full max-w-7xl min-w-0 items-center justify-between gap-4 px-4 py-3 md:px-8">
           <img
             src={logo}
             alt="Logo"
-            className="h-10 md:h-18 object-contain select-none"
+            className="h-10 shrink-0 object-contain select-none md:h-18"
           />
 
-          <div className="hidden md:flex items-center gap-4">
+          <nav className="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-2 xl:flex">
             {visibleNavItems.map((item) => (
               <NavigateLink
                 key={item.to}
@@ -38,9 +38,9 @@ export function WrappedScreen() {
                 {item.label}
               </NavigateLink>
             ))}
-          </div>
+          </nav>
 
-          <div className="hidden md:flex">
+          <div className="hidden shrink-0 xl:flex">
             {!signedIn ? (
               <NavigateLink icon={<UserIcon />} linkTo="/login">
                 Log-in

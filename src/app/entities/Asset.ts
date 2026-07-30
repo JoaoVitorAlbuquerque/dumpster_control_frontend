@@ -37,6 +37,11 @@ export interface Asset {
   latitude?: number;
   longitude?: number;
   responsibleId?: string;
+  responsible?: {
+    id: string;
+    name: string;
+    role: "ADMIN" | "OPERATOR";
+  } | null;
   description?: string;
   vehicle?: AssetVehicleData;
   machine?: AssetMachineData;

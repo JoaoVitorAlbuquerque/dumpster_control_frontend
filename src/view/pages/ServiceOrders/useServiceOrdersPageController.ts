@@ -5,12 +5,16 @@ import { useService } from "../../../app/hooks/useService";
 import { useWorkflow } from "../../../app/hooks/useWorkflow";
 import { useServiceOrders } from "../../../app/hooks/useServiceOrders";
 import type { ServiceOrder } from "../../../app/entities/ServiceOrder";
+import { useAccountOptions } from "../../../app/hooks/useAccountOptions";
 
 const BOARD_LIMIT = 200;
 
 export function useServiceOrdersPageController() {
   const navigate = useNavigate();
   const { services } = useServices();
+  const { accounts: operators } = useAccountOptions(
+    "SERVICE_ORDER_ASSIGNEE",
+  );
 
   const [serviceId, setServiceId] = useState<string>();
   const [assignedToId, setAssignedToId] = useState("");
@@ -48,6 +52,10 @@ export function useServiceOrdersPageController() {
 
   return {
     serviceOptions,
+    operatorOptions: operators.map((operator) => ({
+      value: operator.id,
+      label: operator.name,
+    })),
     serviceId,
     setServiceId,
     assignedToId,

@@ -8,6 +8,7 @@ import {
   ClipboardList,
   Building2,
   Landmark,
+  Users,
 } from "lucide-react";
 import { ROLES, type Role } from "./roles";
 import { HomeIcon } from "../../view/components/icons/HomeIcon";
@@ -98,6 +99,12 @@ export const authenticatedNavItems: NavItem[] = [
     to: "/service-orders/map",
     icon: MapPinned,
     roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Usuários",
+    to: "/users",
+    icon: Users,
+    roles: [ROLES.ADMIN],
   },
   {
     label: "Prefeituras",

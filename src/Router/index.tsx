@@ -35,6 +35,8 @@ import { PortalServiceOrderForm } from "../view/pages/PortalServiceOrderForm";
 import { PortalTrack } from "../view/pages/PortalTrack";
 import { PortalProtocol } from "../view/pages/PortalProtocol";
 import { TenantsPage } from "../view/pages/Tenants";
+import { UsersPage } from "../view/pages/Users";
+import { AcceptInvitePage } from "../view/pages/AcceptInvite";
 
 export function Router() {
   return (
@@ -48,6 +50,7 @@ export function Router() {
 
           <Route element={<WrappedScreen />}>
             <Route path="reset-password" element={<ResetPassword />} />
+            <Route path="accept-invite" element={<AcceptInvitePage />} />
             <Route path="/" element={<Request />} />
             <Route path="/consult-protocol" element={<ProtocolConsultPage />} />
             <Route
@@ -108,13 +111,9 @@ export function Router() {
           </Route>
         </Route>
 
-        <Route
-          element={
-            <AuthGuard isPrivate roles={[ROLES.ADMIN, ROLES.SUPER_ADMIN]} />
-          }
-        >
+        <Route element={<AuthGuard isPrivate roles={[ROLES.ADMIN]} />}>
           <Route element={<WrappedScreen />}>
-            <Route path="users" element={<h1>Admin Users</h1>} />
+            <Route path="users" element={<UsersPage />} />
           </Route>
         </Route>
 
