@@ -24,6 +24,14 @@ const MESSAGE_MAP: { match: string; message: string }[] = [
     match: "has no asset assigned",
     message: "Esta OS não tem ativo atribuído.",
   },
+  {
+    match: "requires an activity",
+    message: "Informe para que a caçamba será usada.",
+  },
+  {
+    match: "reason (note) is required",
+    message: "Informe o motivo do cancelamento.",
+  },
 ];
 
 /**

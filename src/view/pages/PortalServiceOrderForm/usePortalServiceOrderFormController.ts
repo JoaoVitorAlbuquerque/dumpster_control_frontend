@@ -14,6 +14,8 @@ const schema = z.object({
   cpf: z.string().optional(),
   email: z.string().optional(),
   address: z.string().optional(),
+  // Obrigatoriedade depende do serviço escolhido — validada no submit.
+  activity: z.enum(["CLEANING", "TREE", "CONSTRUCTION", "GROUND"]).optional(),
   description: z.string().optional(),
 });
 
@@ -26,8 +28,12 @@ export function usePortalServiceOrderFormController() {
 
   const service = services.find((item) => item.id === serviceId);
 
+  const requiresActivity = service?.requiresActivity ?? false;
+
   const {
     register,
+    control,
+    setError,
     handleSubmit: hookFormSubmit,
     formState: { errors },
   } = useForm<FormData>({
@@ -43,12 +49,22 @@ export function usePortalServiceOrderFormController() {
         cpf: data.cpf,
         email: data.email,
         address: data.address,
+        // Serviços que não são de caçamba ignoram o campo no backend.
+        activity: requiresActivity ? data.activity : undefined,
         description: data.description,
       });
     },
   });
 
   const handleSubmit = hookFormSubmit(async (data) => {
+    // A obrigatoriedade vem do serviço escolhido, que o zod não enxerga.
+    if (requiresActivity && !data.activity) {
+      setError("activity", {
+        message: "Informe para que a caçamba será usada",
+      });
+      return;
+    }
+
     try {
       const { protocol } = await mutateAsync(data);
 
@@ -61,9 +77,11 @@ export function usePortalServiceOrderFormController() {
 
   return {
     register,
+    control,
     errors,
     handleSubmit,
     isLoading,
     serviceName: service?.name,
+    requiresActivity,
   };
 }

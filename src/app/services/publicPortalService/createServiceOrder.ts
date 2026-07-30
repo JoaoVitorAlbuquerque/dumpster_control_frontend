@@ -1,3 +1,4 @@
+import type { Activity } from "../../config/activityOptions";
 import type { CreatePublicServiceOrderResponse } from "../../entities/PublicServiceOrder";
 import { httpClient } from "../httpClient";
 
@@ -12,6 +13,8 @@ export interface CreatePublicServiceOrderParams {
    * Não envie coordenadas.
    */
   address?: string;
+  /** Obrigatório quando o serviço tem `requiresActivity: true`. */
+  activity?: Activity;
   description?: string;
 }
 

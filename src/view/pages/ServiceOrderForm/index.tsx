@@ -1,4 +1,5 @@
 import { Controller } from "react-hook-form";
+import { activityOptions } from "../../../app/config/activityOptions";
 import { Input } from "../../components/Input";
 import { Select } from "../../components/Select";
 import { FormTextarea } from "../../components/FormTextarea";
@@ -21,6 +22,7 @@ export function ServiceOrderFormPage() {
     isLoadingAssets,
     hasService,
     requiresAsset,
+    requiresActivity,
   } = useServiceOrderFormController();
 
   return (
@@ -78,6 +80,22 @@ export function ServiceOrderFormPage() {
             Digite apenas o endereço — as coordenadas são localizadas
             automaticamente após a abertura da OS.
           </p>
+
+          {requiresActivity && (
+            <Controller
+              control={control}
+              name="activity"
+              render={({ field: { onChange, value } }) => (
+                <Select
+                  placeholder="Para que a caçamba será usada? *"
+                  onChange={onChange}
+                  value={value}
+                  error={errors.activity?.message}
+                  options={activityOptions}
+                />
+              )}
+            />
+          )}
 
           {hasService && (
             <>

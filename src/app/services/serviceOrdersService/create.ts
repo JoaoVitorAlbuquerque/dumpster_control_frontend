@@ -1,3 +1,4 @@
+import type { Activity } from "../../config/activityOptions";
 import type { ServiceOrder, ServiceOrderPriority } from "../../entities/ServiceOrder";
 import { httpClient } from "../httpClient";
 
@@ -17,6 +18,8 @@ export interface CreateServiceOrderParams {
    * `GET /services/:id/available-assets` para listar os elegíveis.
    */
   assetId?: string;
+  /** Obrigatório quando o serviço tem `requiresActivity: true`. */
+  activity?: Activity;
   priority?: ServiceOrderPriority;
   description?: string;
 }

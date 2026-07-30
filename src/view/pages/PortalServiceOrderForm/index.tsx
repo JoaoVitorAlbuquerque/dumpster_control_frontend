@@ -1,13 +1,23 @@
 import { ArrowLeft } from "lucide-react";
+import { Controller } from "react-hook-form";
 import { Link } from "react-router-dom";
+import { activityOptions } from "../../../app/config/activityOptions";
 import { Input } from "../../components/Input";
+import { Select } from "../../components/Select";
 import { FormTextarea } from "../../components/FormTextarea";
 import { Button } from "../../components/Button";
 import { usePortalServiceOrderFormController } from "./usePortalServiceOrderFormController";
 
 export function PortalServiceOrderForm() {
-  const { register, errors, handleSubmit, isLoading, serviceName } =
-    usePortalServiceOrderFormController();
+  const {
+    register,
+    control,
+    errors,
+    handleSubmit,
+    isLoading,
+    serviceName,
+    requiresActivity,
+  } = usePortalServiceOrderFormController();
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -45,6 +55,22 @@ export function PortalServiceOrderForm() {
           </div>
 
           <Input placeholder="E-mail" type="email" {...register("email")} />
+
+          {requiresActivity && (
+            <Controller
+              control={control}
+              name="activity"
+              render={({ field: { onChange, value } }) => (
+                <Select
+                  placeholder="Para que a caçamba será usada? *"
+                  onChange={onChange}
+                  value={value}
+                  error={errors.activity?.message}
+                  options={activityOptions}
+                />
+              )}
+            />
+          )}
 
           <Input placeholder="Endereço" {...register("address")} />
 

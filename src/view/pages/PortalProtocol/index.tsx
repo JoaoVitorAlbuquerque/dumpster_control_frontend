@@ -1,5 +1,6 @@
 import { ArrowLeft, Star } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
+import { ACTIVITY_LABELS } from "../../../app/config/activityOptions";
 import { usePublicServiceOrder } from "../../../app/hooks/usePublicServiceOrder";
 import { cn } from "../../../app/utils/cn";
 import { formatDate } from "../../../app/utils/formatDate";
@@ -74,6 +75,15 @@ export function PortalProtocol() {
                 <p className="text-xs text-gray-500">Solicitante</p>
                 <p className="text-gray-800">{tracking.requesterName}</p>
               </div>
+
+              {tracking.activity && (
+                <div>
+                  <p className="text-xs text-gray-500">Uso da caçamba</p>
+                  <p className="text-gray-800">
+                    {ACTIVITY_LABELS[tracking.activity]}
+                  </p>
+                </div>
+              )}
 
               <div>
                 <p className="text-xs text-gray-500">Aberto em</p>

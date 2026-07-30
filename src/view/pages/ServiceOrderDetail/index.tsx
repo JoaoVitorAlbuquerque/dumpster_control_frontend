@@ -5,6 +5,7 @@ import {
   ASSET_KIND_LABELS,
   ASSET_STATUS_LABELS,
 } from "../../../app/config/assetOptions";
+import { ACTIVITY_LABELS } from "../../../app/config/activityOptions";
 import { Button } from "../../components/Button";
 import { GeocodeStatusPanel } from "../../components/GeocodeStatusPanel";
 import { Spinner } from "../../components/Spinner";
@@ -124,6 +125,12 @@ export function ServiceOrderDetailPage() {
           <Field label="CPF" value={serviceOrder.requesterCpf} />
           <Field label="E-mail" value={serviceOrder.requesterEmail} />
           <Field label="Atribuído a" value={serviceOrder.assignedTo?.name} />
+          {serviceOrder.activity && (
+            <Field
+              label="Uso da caçamba"
+              value={ACTIVITY_LABELS[serviceOrder.activity]}
+            />
+          )}
           <Field
             label="Concluído em"
             value={

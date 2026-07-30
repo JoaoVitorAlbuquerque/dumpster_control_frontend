@@ -8,4 +8,6 @@ export interface PublicService {
   description?: string | null;
   /** Rótulo de agrupamento na tela (antigo `category`). */
   group?: string | null;
+  /** Quando `true`, o formulário deve pedir a atividade da caçamba. */
+  requiresActivity?: boolean;
 }

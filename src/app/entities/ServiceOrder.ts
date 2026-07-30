@@ -1,3 +1,4 @@
+import type { Activity } from "../config/activityOptions";
 import type { AssetKind, AssetStatus } from "./Asset";
 import type { GeocodeFields } from "./Geocode";
 import type { WorkflowStateCategory } from "./Workflow";
@@ -39,6 +40,8 @@ export interface ServiceOrder extends GeocodeFields {
   requesterEmail?: string;
   /** O que o usuário digitou (preservado). */
   address?: string;
+  /** Uso da caçamba. `null` em serviços que não são de caçamba. */
+  activity?: Activity | null;
   priority?: ServiceOrderPriority;
   protocol?: string;
   description?: string;

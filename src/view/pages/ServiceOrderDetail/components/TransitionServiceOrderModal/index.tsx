@@ -16,8 +16,19 @@ export function TransitionServiceOrderModal({
   validTransitions,
   onClose,
 }: TransitionServiceOrderModalProps) {
-  const { toStateId, setToStateId, note, setNote, isLoading, handleSubmit } =
-    useTransitionServiceOrderModalController(orderId, onClose);
+  const {
+    toStateId,
+    setToStateId,
+    note,
+    setNote,
+    isLoading,
+    isCancelling,
+    handleSubmit,
+  } = useTransitionServiceOrderModalController(
+    orderId,
+    validTransitions,
+    onClose,
+  );
 
   return (
     <Modal title="Avançar status" open onClose={onClose}>
@@ -46,11 +57,24 @@ export function TransitionServiceOrderModal({
 
         <FormTextarea
           name="note"
-          label="Observação (opcional)"
-          placeholder="Digite aqui..."
+          label={
+            isCancelling ? "Motivo do cancelamento *" : "Observação (opcional)"
+          }
+          placeholder={
+            isCancelling
+              ? "Explique por que a solicitação está sendo cancelada..."
+              : "Digite aqui..."
+          }
           value={note}
           onChange={(event) => setNote(event.target.value)}
         />
+
+        {isCancelling && (
+          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            O motivo é enviado por e-mail ao solicitante, quando ele informou um
+            endereço de e-mail.
+          </p>
+        )}
       </div>
 
       <Button

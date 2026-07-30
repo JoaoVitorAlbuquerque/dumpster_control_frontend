@@ -1,3 +1,4 @@
+import type { Activity } from "../config/activityOptions";
 import type { GeocodeFields, GeocodeStatus } from "./Geocode";
 import type { WorkflowStateCategory } from "./Workflow";
 
@@ -15,6 +16,8 @@ export interface PublicServiceOrderTracking extends GeocodeFields {
   requesterName: string;
   /** O que o cidadão digitou (preservado). */
   address: string | null;
+  /** Uso da caçamba. `null` em serviços que não são de caçamba. */
+  activity?: Activity | null;
   scheduledFor: string | null;
   completedAt: string | null;
   rating: number | null;

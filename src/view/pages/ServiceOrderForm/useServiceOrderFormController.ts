@@ -18,6 +18,8 @@ const schema = z.object({
   requesterEmail: z.string().optional(),
   address: z.string().optional(),
   assetId: z.string().optional(),
+  // Obrigatoriedade depende do serviço escolhido — validada no submit.
+  activity: z.enum(["CLEANING", "TREE", "CONSTRUCTION", "GROUND"]).optional(),
   priority: z.enum(["LOW", "HIGH"]).optional(),
   description: z.string().optional(),
 });
@@ -38,6 +40,7 @@ export function useServiceOrderFormController() {
     register,
     control,
     resetField,
+    setError,
     handleSubmit: hookFormSubmit,
     formState: { errors },
   } = useForm<FormData>({
@@ -47,6 +50,9 @@ export function useServiceOrderFormController() {
   // A lista de ativos elegíveis depende do serviço escolhido.
   const serviceId = useWatch({ control, name: "serviceId" });
   const { assets, isLoading: isLoadingAssets } = useAvailableAssets(serviceId);
+
+  const selectedService = services.find((item) => item.id === serviceId);
+  const requiresActivity = selectedService?.requiresActivity ?? false;
 
   function handleServiceChange(value: string, onChange: (v: string) => void) {
     onChange(value);
@@ -64,6 +70,8 @@ export function useServiceOrderFormController() {
         requesterEmail: data.requesterEmail,
         address: data.address,
         assetId: data.assetId || undefined,
+        // Serviços que não são de caçamba ignoram o campo no backend.
+        activity: requiresActivity ? data.activity : undefined,
         priority: data.priority,
         description: data.description,
       });
@@ -71,6 +79,14 @@ export function useServiceOrderFormController() {
   });
 
   const handleSubmit = hookFormSubmit(async (data) => {
+    // A obrigatoriedade vem do serviço escolhido, que o zod não enxerga.
+    if (requiresActivity && !data.activity) {
+      setError("activity", {
+        message: "Informe para que a caçamba será usada",
+      });
+      return;
+    }
+
     try {
       const order = await mutateAsync(data);
 
@@ -92,8 +108,6 @@ export function useServiceOrderFormController() {
     label: `${asset.code} — ${asset.name} (${ASSET_KIND_LABELS[asset.kind]})`,
   }));
 
-  const selectedService = services.find((item) => item.id === serviceId);
-
   return {
     register,
     control,
@@ -106,5 +120,6 @@ export function useServiceOrderFormController() {
     isLoadingAssets,
     hasService: !!serviceId,
     requiresAsset: selectedService?.requiresAsset ?? false,
+    requiresActivity,
   };
 }

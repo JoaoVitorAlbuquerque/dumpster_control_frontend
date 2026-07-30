@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
+import type { WorkflowStateCategory } from "../../../app/entities/Workflow";
 import { useServiceOrder } from "../../../app/hooks/useServiceOrder";
 import { useService } from "../../../app/hooks/useService";
 import { useWorkflow } from "../../../app/hooks/useWorkflow";
@@ -12,6 +13,8 @@ import { getAssetErrorMessage } from "../../../app/utils/getAssetErrorMessage";
 export interface ValidTransition {
   toStateId: string;
   toStateName: string;
+  /** `CANCELLED` exige motivo (`note`) — é o texto enviado ao solicitante. */
+  toStateCategory?: WorkflowStateCategory;
 }
 
 export function useServiceOrderDetailController() {
@@ -61,6 +64,7 @@ export function useServiceOrderDetailController() {
       return {
         toStateId: transition.toStateId,
         toStateName: toState?.name ?? transition.toStateId,
+        toStateCategory: toState?.category,
       };
     });
 
