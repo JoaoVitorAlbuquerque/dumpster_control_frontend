@@ -1,4 +1,6 @@
 import { ArrowLeft } from "lucide-react";
+import { Button } from "../../components/Button";
+import { SquarePenIcon } from "../../components/icons/SquarePenIcon";
 import { Spinner } from "../../components/Spinner";
 import { cn } from "../../../app/utils/cn";
 import { WORKFLOW_STATE_CATEGORY_LABELS } from "../../../app/config/workflowOptions";
@@ -6,8 +8,14 @@ import { ROLE_LABELS } from "../../../app/config/roles";
 import { useWorkflowDetailController } from "./useWorkflowDetailController";
 
 export function WorkflowDetailPage() {
-  const { workflow, isLoading, orderedStates, stateNameById, handleBack } =
-    useWorkflowDetailController();
+  const {
+    workflow,
+    isLoading,
+    orderedStates,
+    stateNameById,
+    handleBack,
+    handleEdit,
+  } = useWorkflowDetailController();
 
   if (isLoading || !workflow) {
     return (
@@ -28,16 +36,29 @@ export function WorkflowDetailPage() {
         Voltar para Workflows
       </button>
 
-      <div className="bg-white rounded-md px-4 py-3 mb-4 flex items-center gap-3 flex-wrap">
-        <h1 className="text-lg font-semibold text-gray-800">
-          {workflow.name}
-        </h1>
+      <div className="bg-white rounded-md px-4 py-3 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h1 className="text-lg font-semibold text-gray-800">
+            {workflow.name}
+          </h1>
 
-        {workflow.isDefault && (
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-teal-100 text-teal-700">
-            Padrão
-          </span>
-        )}
+          {workflow.isDefault && (
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-teal-100 text-teal-700">
+              Padrão
+            </span>
+          )}
+        </div>
+
+        <Button
+          type="button"
+          onClick={handleEdit}
+          className="w-full sm:w-auto"
+        >
+          <div className="flex items-center justify-center gap-1">
+            <SquarePenIcon className="w-4 h-4" />
+            <span>Editar</span>
+          </div>
+        </Button>
       </div>
 
       <div className="bg-[#f1f3f5] rounded-2xl w-full p-4 space-y-6">

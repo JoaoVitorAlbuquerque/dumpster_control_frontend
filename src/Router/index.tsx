@@ -130,6 +130,7 @@ export function Router() {
             <Route path="workflows" element={<WorkflowsPage />} />
             <Route path="workflows/new" element={<WorkflowFormPage />} />
             <Route path="workflows/:id" element={<WorkflowDetailPage />} />
+            <Route path="workflows/:id/edit" element={<WorkflowFormPage />} />
           </Route>
         </Route>
       </Routes>

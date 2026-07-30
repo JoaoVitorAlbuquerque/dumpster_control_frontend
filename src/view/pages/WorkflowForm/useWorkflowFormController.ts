@@ -4,14 +4,18 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import type { Workflow } from "../../../app/entities/Workflow";
 import { workflowsService } from "../../../app/services/workflowsService";
 import { getApiErrorMessage } from "../../../app/utils/getApiErrorMessage";
+import { getWorkflowErrorMessage } from "../../../app/utils/getWorkflowErrorMessage";
 import { ROLES } from "../../../app/config/roles";
 
+// `order` não entra no formulário: vem da posição na lista (drag-and-drop).
 const workflowStateSchema = z.object({
+  /** Id do estado já existente na API. Vazio = estado novo. */
+  stateId: z.string().optional(),
   key: z.string().nonempty("Chave é obrigatória"),
   name: z.string().nonempty("Nome é obrigatório"),
-  order: z.string().nonempty("Ordem é obrigatória"),
   isInitial: z.boolean().optional(),
   isFinal: z.boolean().optional(),
   category: z
@@ -69,9 +73,51 @@ const schema = z
 
 export type WorkflowFormData = z.infer<typeof schema>;
 
-export function useWorkflowFormController() {
+/**
+ * Na edição, a `key` é só uma referência interna do payload: usamos o próprio
+ * `id` do estado existente e geramos uma para os estados novos.
+ */
+function buildEditDefaults(workflow: Workflow): WorkflowFormData {
+  const states = [...(workflow.states ?? [])].sort((a, b) => a.order - b.order);
+
+  return {
+    name: workflow.name,
+    isDefault: workflow.isDefault,
+    states: states.map((state) => ({
+      stateId: state.id,
+      key: state.id,
+      name: state.name,
+      isInitial: state.isInitial ?? false,
+      isFinal: state.isFinal ?? false,
+      category: state.category ?? "OPEN",
+    })),
+    transitions: (workflow.transitions ?? []).map((transition) => ({
+      fromKey: transition.fromStateId,
+      toKey: transition.toStateId,
+      allowedRoles: transition.allowedRoles ?? [],
+    })),
+  };
+}
+
+const CREATE_DEFAULTS: WorkflowFormData = {
+  name: "",
+  isDefault: false,
+  states: [
+    {
+      key: "",
+      name: "",
+      isInitial: true,
+      isFinal: false,
+      category: "OPEN",
+    },
+  ],
+  transitions: [],
+};
+
+export function useWorkflowFormController(workflow: Workflow | null) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const isEditing = !!workflow;
 
   const {
     register,
@@ -80,21 +126,7 @@ export function useWorkflowFormController() {
     formState: { errors },
   } = useForm<WorkflowFormData>({
     resolver: zodResolver(schema),
-    defaultValues: {
-      name: "",
-      isDefault: false,
-      states: [
-        {
-          key: "",
-          name: "",
-          order: "0",
-          isInitial: true,
-          isFinal: false,
-          category: "OPEN",
-        },
-      ],
-      transitions: [],
-    },
+    defaultValues: workflow ? buildEditDefaults(workflow) : CREATE_DEFAULTS,
   });
 
   const statesFieldArray = useFieldArray({ control, name: "states" });
@@ -108,35 +140,61 @@ export function useWorkflowFormController() {
 
   const { isPending: isLoading, mutateAsync } = useMutation({
     mutationFn: async (data: WorkflowFormData) => {
+      // A ordem é a posição na lista, definida pelo drag-and-drop.
+      const states = data.states.map((state, index) => ({
+        key: state.key,
+        name: state.name,
+        order: index,
+        isInitial: state.isInitial,
+        isFinal: state.isFinal,
+        category: state.category,
+      }));
+
+      const transitions = data.transitions.map((transition) => ({
+        fromKey: transition.fromKey,
+        toKey: transition.toKey,
+        allowedRoles: transition.allowedRoles,
+      }));
+
+      if (workflow) {
+        // O grafo é substituído por inteiro: states e transitions vão juntos.
+        return workflowsService.update({
+          id: workflow.id,
+          name: data.name,
+          states: data.states.map((state, index) => ({
+            ...states[index],
+            id: state.stateId || undefined,
+          })),
+          transitions,
+        });
+      }
+
       return workflowsService.create({
         name: data.name,
         isDefault: data.isDefault,
-        states: data.states.map((state) => ({
-          key: state.key,
-          name: state.name,
-          order: Number(state.order),
-          isInitial: state.isInitial,
-          isFinal: state.isFinal,
-          category: state.category,
-        })),
-        transitions: data.transitions.map((transition) => ({
-          fromKey: transition.fromKey,
-          toKey: transition.toKey,
-          allowedRoles: transition.allowedRoles,
-        })),
+        states,
+        transitions,
       });
     },
   });
 
   const handleSubmit = hookFormSubmit(async (data) => {
     try {
-      const workflow = await mutateAsync(data);
+      const saved = await mutateAsync(data);
 
       queryClient.invalidateQueries({ queryKey: ["workflows"] });
-      toast.success("Workflow criado com sucesso!");
-      navigate(`/workflows/${workflow.id}`);
+      toast.success(
+        workflow
+          ? "Workflow atualizado com sucesso!"
+          : "Workflow criado com sucesso!",
+      );
+      navigate(`/workflows/${workflow?.id ?? saved.id}`);
     } catch (error) {
-      toast.error(getApiErrorMessage(error, "Erro ao criar o workflow."));
+      toast.error(
+        workflow
+          ? getWorkflowErrorMessage(error)
+          : getApiErrorMessage(error, "Erro ao criar o workflow."),
+      );
     }
   });
 
@@ -146,6 +204,7 @@ export function useWorkflowFormController() {
     errors,
     handleSubmit,
     isLoading,
+    isEditing,
     statesFieldArray,
     transitionsFieldArray,
     stateKeyOptions,

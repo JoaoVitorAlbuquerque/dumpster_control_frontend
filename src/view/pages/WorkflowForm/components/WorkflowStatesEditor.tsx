@@ -1,9 +1,22 @@
-import { Controller, type UseFormReturn, type UseFieldArrayReturn } from "react-hook-form";
-import { Plus, Trash2 } from "lucide-react";
-import { Input } from "../../../components/Input";
-import { Select } from "../../../components/Select";
+import type { UseFormReturn, UseFieldArrayReturn } from "react-hook-form";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { restrictToVerticalAxis } from "./restrictToVerticalAxis";
+import { Plus } from "lucide-react";
 import { Button } from "../../../components/Button";
-import { workflowStateCategoryOptions } from "../../../../app/config/workflowOptions";
+import { SortableStateCard } from "./SortableStateCard";
 import type { WorkflowFormData } from "../useWorkflowFormController";
 
 interface WorkflowStatesEditorProps {
@@ -11,6 +24,8 @@ interface WorkflowStatesEditorProps {
   control: UseFormReturn<WorkflowFormData>["control"];
   statesFieldArray: UseFieldArrayReturn<WorkflowFormData, "states">;
   statesError?: string;
+  /** Na edição a chave é interna (gerada), então não é exibida. */
+  isEditing?: boolean;
 }
 
 export function WorkflowStatesEditor({
@@ -18,8 +33,28 @@ export function WorkflowStatesEditor({
   control,
   statesFieldArray,
   statesError,
+  isEditing = false,
 }: WorkflowStatesEditorProps) {
-  const { fields, append, remove } = statesFieldArray;
+  const { fields, append, remove, move } = statesFieldArray;
+
+  const sensors = useSensors(
+    // Só começa a arrastar após 8px, senão o clique nos inputs vira drag.
+    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
+
+  function handleDragEnd(event: DragEndEvent) {
+    const { active, over } = event;
+
+    if (!over || active.id === over.id) return;
+
+    const from = fields.findIndex((field) => field.id === active.id);
+    const to = fields.findIndex((field) => field.id === over.id);
+
+    if (from !== -1 && to !== -1) move(from, to);
+  }
 
   return (
     <div>
@@ -31,9 +66,9 @@ export function WorkflowStatesEditor({
           variant="ghost"
           onClick={() =>
             append({
-              key: "",
+              // Estado novo não tem `stateId`; a chave só liga as transições.
+              key: isEditing ? `novo-${crypto.randomUUID().slice(0, 8)}` : "",
               name: "",
-              order: String(fields.length),
               isInitial: false,
               isFinal: false,
               category: "OPEN",
@@ -47,79 +82,39 @@ export function WorkflowStatesEditor({
         </Button>
       </div>
 
-      {statesError && (
-        <p className="text-red-500 text-sm mt-2">{statesError}</p>
-      )}
+      <p className="text-xs text-gray-500 mt-1">
+        Arraste pelo punho à esquerda para definir a ordem dos estados.
+      </p>
 
-      <div className="space-y-3 mt-3">
-        {fields.map((field, index) => (
-          <div
-            key={field.id}
-            className="bg-white rounded-xl p-4 shadow-sm space-y-2"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <Input
-                placeholder="Chave *"
-                {...register(`states.${index}.key`)}
+      {statesError && <p className="text-red-500 text-sm mt-2">{statesError}</p>}
+
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        modifiers={[restrictToVerticalAxis]}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext
+          items={fields.map((field) => field.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          <div className="space-y-3 mt-3">
+            {fields.map((field, index) => (
+              <SortableStateCard
+                key={field.id}
+                id={field.id}
+                index={index}
+                position={index + 1}
+                register={register}
+                control={control}
+                isEditing={isEditing}
+                canRemove={fields.length > 1}
+                onRemove={() => remove(index)}
               />
-              <Input
-                placeholder="Nome *"
-                {...register(`states.${index}.name`)}
-              />
-              <Input
-                type="number"
-                placeholder="Ordem *"
-                {...register(`states.${index}.order`)}
-              />
-            </div>
-
-            <Controller
-              control={control}
-              name={`states.${index}.category`}
-              render={({ field: { onChange, value } }) => (
-                <Select
-                  placeholder="Categoria"
-                  onChange={onChange}
-                  value={value}
-                  options={workflowStateCategoryOptions}
-                />
-              )}
-            />
-
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-4">
-                <label className="flex items-center gap-2 text-sm text-gray-700">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 accent-teal-600"
-                    {...register(`states.${index}.isInitial`)}
-                  />
-                  Inicial
-                </label>
-
-                <label className="flex items-center gap-2 text-sm text-gray-700">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 accent-teal-600"
-                    {...register(`states.${index}.isFinal`)}
-                  />
-                  Final
-                </label>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => remove(index)}
-                disabled={fields.length === 1}
-                className="cursor-pointer text-[#c92a2a] disabled:opacity-30 disabled:cursor-not-allowed"
-                title="Remover estado"
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
-            </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </SortableContext>
+      </DndContext>
     </div>
   );
 }

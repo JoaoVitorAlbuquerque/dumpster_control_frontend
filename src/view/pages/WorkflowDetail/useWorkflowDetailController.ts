@@ -19,11 +19,16 @@ export function useWorkflowDetailController() {
     navigate("/workflows");
   }
 
+  function handleEdit() {
+    navigate(`/workflows/${id}/edit`);
+  }
+
   return {
     workflow,
     isLoading,
     orderedStates,
     stateNameById,
     handleBack,
+    handleEdit,
   };
 }
