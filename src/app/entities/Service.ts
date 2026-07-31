@@ -21,6 +21,11 @@ export interface Service {
    * tipo `DUMPSTER`. Quando `true`, `activity` é obrigatório ao abrir a OS.
    */
   requiresActivity?: boolean;
+  /**
+   * Capa do serviço: URL pública, estável e cacheável (CDN), sem expiração.
+   * `undefined` quando o serviço não tem capa.
+   */
+  imageUrl?: string;
   allowsCitizenRequest: boolean;
   isActive: boolean;
   createdAt: string;

@@ -10,4 +10,6 @@ export interface PublicService {
   group?: string | null;
   /** Quando `true`, o formulário deve pedir a atividade da caçamba. */
   requiresActivity?: boolean;
+  /** Capa do serviço: URL pública e cacheável (CDN). */
+  imageUrl?: string;
 }

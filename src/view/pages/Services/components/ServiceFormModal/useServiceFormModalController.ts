@@ -1,4 +1,5 @@
 import z from "zod";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -7,6 +8,7 @@ import type { Service } from "../../../../../app/entities/Service";
 import { servicesService } from "../../../../../app/services/servicesService";
 import { useWorkflows } from "../../../../../app/hooks/useWorkflows";
 import { useAssetCategories } from "../../../../../app/hooks/useAssetCategories";
+import { useServiceImageUpload } from "../../../../../app/hooks/useServiceImageUpload";
 import { ASSET_KIND_LABELS } from "../../../../../app/config/assetOptions";
 import { getApiErrorMessage } from "../../../../../app/utils/getApiErrorMessage";
 
@@ -31,6 +33,11 @@ export function useServiceFormModalController(
   const isEditing = !!service;
   const { workflows } = useWorkflows();
   const { categories } = useAssetCategories();
+
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [isRemovingImage, setIsRemovingImage] = useState(false);
+  const { uploadImage, removeImage, isUploading, isRemoving } =
+    useServiceImageUpload();
 
   const {
     register,
@@ -93,9 +100,33 @@ export function useServiceFormModalController(
     },
   });
 
+  /**
+   * A capa vive em `/services/:id/image`, então só pode ser enviada depois que
+   * o serviço existe. Falhar aqui não desfaz o serviço salvo — avisamos e
+   * seguimos, para o usuário poder tentar de novo pela edição.
+   */
+  async function saveImage(serviceId: string) {
+    try {
+      if (isRemovingImage) {
+        await removeImage(serviceId);
+        return;
+      }
+
+      if (imageFile) await uploadImage({ serviceId, file: imageFile });
+    } catch (error) {
+      toast.error(
+        getApiErrorMessage(error, "O serviço foi salvo, mas a imagem falhou."),
+      );
+    }
+  }
+
   const handleSubmit = hookFormSubmit(async (data) => {
     try {
-      await mutateAsync(data);
+      const saved = await mutateAsync(data);
+
+      if (imageFile || isRemovingImage) {
+        await saveImage(service?.id ?? saved.id);
+      }
 
       queryClient.invalidateQueries({ queryKey: ["services"] });
       toast.success(
@@ -127,9 +158,14 @@ export function useServiceFormModalController(
     control,
     errors,
     handleSubmit,
-    isLoading,
+    isLoading: isLoading || isUploading || isRemoving,
     isEditing,
     workflowOptions,
     assetCategoryOptions,
+    imageFile,
+    setImageFile,
+    isRemovingImage,
+    setIsRemovingImage,
+    currentImageUrl: service?.imageUrl,
   };
 }

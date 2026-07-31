@@ -5,6 +5,7 @@ import { Input } from "../../../../components/Input";
 import { Select } from "../../../../components/Select";
 import { FormTextarea } from "../../../../components/FormTextarea";
 import { Button } from "../../../../components/Button";
+import { ServiceImageField } from "./ServiceImageField";
 import { useServiceFormModalController } from "./useServiceFormModalController";
 
 interface ServiceFormModalProps {
@@ -22,6 +23,11 @@ export function ServiceFormModal({ onClose, service }: ServiceFormModalProps) {
     isEditing,
     workflowOptions,
     assetCategoryOptions,
+    imageFile,
+    setImageFile,
+    isRemovingImage,
+    setIsRemovingImage,
+    currentImageUrl,
   } = useServiceFormModalController(onClose, service);
 
   return (
@@ -88,6 +94,15 @@ export function ServiceFormModal({ onClose, service }: ServiceFormModalProps) {
             placeholder="Digite aqui..."
             error={errors.description?.message}
             {...register("description")}
+          />
+
+          <ServiceImageField
+            currentImageUrl={currentImageUrl}
+            file={imageFile}
+            onSelectFile={setImageFile}
+            isMarkedForRemoval={isRemovingImage}
+            onToggleRemoval={setIsRemovingImage}
+            disabled={isLoading}
           />
 
           <label className="flex items-center gap-2 text-sm text-gray-700 pt-1">

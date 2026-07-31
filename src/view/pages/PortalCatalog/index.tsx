@@ -48,9 +48,18 @@ export function PortalCatalog() {
         {services.map((service) => (
           <div
             key={service.id}
-            className="bg-white rounded-xl p-5 shadow-sm flex flex-col gap-3"
+            className="bg-white rounded-xl shadow-sm flex flex-col gap-3 overflow-hidden"
           >
-            <div className="flex-1 space-y-1">
+            {service.imageUrl && (
+              <img
+                src={service.imageUrl}
+                alt={service.name}
+                loading="lazy"
+                className="w-full h-36 object-cover"
+              />
+            )}
+
+            <div className="flex-1 space-y-1 px-5 pt-2">
               {service.group && (
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">
                   {service.group}
@@ -64,9 +73,15 @@ export function PortalCatalog() {
               )}
             </div>
 
-            <Button type="button" onClick={() => handleRequest(service.id)}>
-              Solicitar
-            </Button>
+            <div className="px-5 pb-5">
+              <Button
+                type="button"
+                className="w-full"
+                onClick={() => handleRequest(service.id)}
+              >
+                Solicitar
+              </Button>
+            </div>
           </div>
         ))}
       </div>

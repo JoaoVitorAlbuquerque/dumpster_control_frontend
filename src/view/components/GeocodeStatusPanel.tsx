@@ -57,7 +57,8 @@ export function GeocodeStatusPanel({
             <div className="flex items-start gap-2 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
               <TriangleAlert className="w-4 h-4 mt-0.5 shrink-0" />
               <span>
-                O endereço localizado está <strong>fora do município</strong>.
+                O endereço localizado está{" "}
+                <strong>fora da área de atendimento do município</strong>.
                 Confira se está correto.
               </span>
             </div>
