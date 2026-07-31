@@ -1,103 +1,47 @@
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  CartesianGrid,
-  Legend,
-} from "recharts";
+import { useState } from "react";
+import { cn } from "../../../app/utils/cn";
+import { ServiceOrdersDashboard } from "./components/ServiceOrdersDashboard";
+import { RequestsDashboard } from "./components/RequestsDashboard";
 
-import { useRequestsAnalytics } from "../../../app/hooks/useRequestsAnalytics";
-import { StatusBarShape } from "./components/StatusBarShape";
-import { Spinner } from "../../components/Spinner";
+type DashboardTab = "service-orders" | "requests";
+
+const TABS: { value: DashboardTab; label: string }[] = [
+  { value: "service-orders", label: "Ordens de Serviço" },
+  { value: "requests", label: "Solicitações de Caçamba" },
+];
 
 export function Dashboard() {
-  const { requestAnalytics, isLoadingAnalytics, isErrorAnalytics } =
-    useRequestsAnalytics({
-      bucket: "day",
-      // startDate/endDate opcionais
-    });
-
-  if (isLoadingAnalytics) {
-    return (
-      <div className="w-full mt-2 flex items-center justify-center">
-        <Spinner className="w-6 h-6" />
-      </div>
-    );
-  }
-
-  if (isErrorAnalytics || !requestAnalytics)
-    return <div>Erro ao carregar dados</div>;
+  const [tab, setTab] = useState<DashboardTab>("service-orders");
 
   return (
-    <div className="space-y-6">
-      {/* Cards */}
-      <div className="grid grid-cols-5 gap-4">
-        <Card title="Total" value={requestAnalytics.summary.total} />
-        <Card title="Abertas" value={requestAnalytics.summary.open} />
-        <Card title="Entregues" value={requestAnalytics.summary.delivered} />
-        <Card title="Concluídas" value={requestAnalytics.summary.completed} />
-        <Card title="Canceladas" value={requestAnalytics.summary.cancelled} />
+    <div className="space-y-4">
+      <div className="bg-white rounded-md px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h1 className="text-lg font-semibold text-gray-800">Indicadores</h1>
+
+        <div className="flex items-center gap-1 bg-gray-100 rounded-full p-1 w-full sm:w-auto">
+          {TABS.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              onClick={() => setTab(item.value)}
+              className={cn(
+                "flex-1 sm:flex-none text-xs font-semibold px-4 py-1.5 rounded-full transition-colors cursor-pointer whitespace-nowrap",
+                tab === item.value
+                  ? "bg-white text-[#00786f] shadow-sm"
+                  : "text-gray-600 hover:text-gray-800",
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Linha: volume */}
-      <div className="h-[320px] bg-white rounded-xl p-4">
-        <h3 className="font-bold mb-3">Volume (criado x entregue)</h3>
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={requestAnalytics.timeSeries}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="date" />
-            <YAxis allowDecimals={false} />
-            <Tooltip />
-            <Legend />
-            <Line type="monotone" dataKey="created" />
-            <Line type="monotone" dataKey="delivered" />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-
-      {/* Barras: status */}
-      <div className="h-[320px] bg-white rounded-xl p-4">
-        <h3 className="font-bold mb-3">Solicitações por status</h3>
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={requestAnalytics.byStatus}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="status" />
-            <YAxis allowDecimals={false} />
-            <Tooltip />
-            <Bar dataKey="count" shape={<StatusBarShape />} />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-
-      {/* SLA */}
-      <div className="grid grid-cols-2 gap-4">
-        <Card
-          title="Tempo médio até entrega (h)"
-          value={
-            Number(requestAnalytics.sla.avgToDeliverHours).toFixed(1) || "—"
-          }
-        />
-        <Card
-          title="Tempo médio até conclusão (h)"
-          value={
-            Number(requestAnalytics.sla.avgToCompleteHours).toFixed(1) || "—"
-          }
-        />
-      </div>
-    </div>
-  );
-}
-
-function Card({ title, value }: { title: string; value: any }) {
-  return (
-    <div className="bg-white rounded-xl p-4">
-      <div className="text-sm text-gray-500">{title}</div>
-      <div className="text-2xl font-bold">{value}</div>
+      {tab === "service-orders" ? (
+        <ServiceOrdersDashboard />
+      ) : (
+        <RequestsDashboard />
+      )}
     </div>
   );
 }
