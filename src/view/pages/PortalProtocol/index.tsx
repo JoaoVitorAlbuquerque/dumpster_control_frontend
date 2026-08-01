@@ -5,6 +5,7 @@ import { usePublicServiceOrder } from "../../../app/hooks/usePublicServiceOrder"
 import { cn } from "../../../app/utils/cn";
 import { formatDate } from "../../../app/utils/formatDate";
 import { GeocodeStatusPanel } from "../../components/GeocodeStatusPanel";
+import { PortalHeader } from "../../components/PortalHeader";
 import { Spinner } from "../../components/Spinner";
 import { RatingForm } from "./components/RatingForm";
 import { TrackingMap } from "./components/TrackingMap";
@@ -22,6 +23,8 @@ export function PortalProtocol() {
 
   return (
     <div className="max-w-2xl mx-auto">
+      <PortalHeader />
+
       <Link
         to="/portal"
         className="flex items-center gap-1 text-gray-600 hover:text-gray-800 text-sm mb-3"

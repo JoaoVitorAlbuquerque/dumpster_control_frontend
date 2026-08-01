@@ -45,6 +45,22 @@ export function TenantFormModal({ onClose, tenant }: TenantFormModalProps) {
           />
 
           {isEditing && (
+            <>
+              <Input
+                placeholder="Nome exibido no portal (se diferente)"
+                error={errors.displayName?.message}
+                {...register("displayName")}
+              />
+
+              <Input
+                placeholder="Cor primária do portal (#RRGGBB)"
+                error={errors.primaryColor?.message}
+                {...register("primaryColor")}
+              />
+            </>
+          )}
+
+          {isEditing && (
             <label className="flex items-center gap-2 text-sm text-gray-700 pt-1">
               <input
                 type="checkbox"

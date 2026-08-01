@@ -1,15 +1,15 @@
 import { Outlet } from "react-router-dom";
-import logo from "../../assets/logo-moreira_sales.png";
-import { NavigateLink } from "../components/NavigateLink";
-import { UserIcon } from "../components/icons/UserIcon";
-import { useAuth } from "../../app/hooks/useAuth";
-import { UserMenu } from "../components/UserMenu";
-import { MobileMenu } from "../components/MobileMenu";
 import {
   authenticatedNavItems,
-  publicNavItems,
   getVisibleNavItems,
+  publicNavItems,
 } from "../../app/config/navigation";
+import { useAuth } from "../../app/hooks/useAuth";
+import logo from "../../assets/logo-urbanops.png";
+import { MobileMenu } from "../components/MobileMenu";
+import { NavigateLink } from "../components/NavigateLink";
+import { UserMenu } from "../components/UserMenu";
+import { UserIcon } from "../components/icons/UserIcon";
 
 export function WrappedScreen() {
   const { signedIn, role } = useAuth();
@@ -30,11 +30,7 @@ export function WrappedScreen() {
 
           <nav className="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-2 xl:flex">
             {visibleNavItems.map((item) => (
-              <NavigateLink
-                key={item.to}
-                icon={<item.icon />}
-                linkTo={item.to}
-              >
+              <NavigateLink key={item.to} icon={<item.icon />} linkTo={item.to}>
                 {item.label}
               </NavigateLink>
             ))}

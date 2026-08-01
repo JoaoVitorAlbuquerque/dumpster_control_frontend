@@ -1,5 +1,5 @@
 import { Transition } from "@headlessui/react";
-import logo from "../../assets/logo-moreira_sales.png";
+import logo from "../../assets/logo-urbanops.png";
 import { Spinner } from "./Spinner";
 
 interface LauchScreenProps {

@@ -35,6 +35,7 @@ import { PortalServiceOrderForm } from "../view/pages/PortalServiceOrderForm";
 import { PortalTrack } from "../view/pages/PortalTrack";
 import { PortalProtocol } from "../view/pages/PortalProtocol";
 import { TenantsPage } from "../view/pages/Tenants";
+import { TenantDetailPage } from "../view/pages/TenantDetail";
 import { UsersPage } from "../view/pages/Users";
 import { AcceptInvitePage } from "../view/pages/AcceptInvite";
 
@@ -120,6 +121,7 @@ export function Router() {
         <Route element={<AuthGuard isPrivate roles={[ROLES.SUPER_ADMIN]} />}>
           <Route element={<WrappedScreen />}>
             <Route path="tenants" element={<TenantsPage />} />
+            <Route path="tenants/:id" element={<TenantDetailPage />} />
           </Route>
         </Route>
 

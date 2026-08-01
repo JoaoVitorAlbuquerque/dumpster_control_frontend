@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 
-import logo from "../../assets/logo-moreira_sales.png";
+import logo from "../../assets/logo-urbanops.png";
 
 export function AuthLayout() {
   return (

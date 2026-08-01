@@ -1,5 +1,6 @@
 import { SearchIcon } from "lucide-react";
 import { Button } from "../../components/Button";
+import { PortalHeader } from "../../components/PortalHeader";
 import { Spinner } from "../../components/Spinner";
 import { usePortalCatalogController } from "./usePortalCatalogController";
 
@@ -9,6 +10,8 @@ export function PortalCatalog() {
 
   return (
     <div className="max-w-5xl mx-auto">
+      <PortalHeader />
+
       <div className="mb-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between rounded-md px-4 py-3 gap-3">
         <div>
           <h1 className="text-lg font-semibold text-gray-800">

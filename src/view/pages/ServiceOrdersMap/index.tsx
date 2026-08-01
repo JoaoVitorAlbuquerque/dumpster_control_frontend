@@ -1,14 +1,14 @@
-import Map, { Layer, Marker, Popup, Source } from "react-map-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
-import { cn } from "../../../app/utils/cn";
-import { formatDate } from "../../../app/utils/formatDate";
+import Map, { Marker, Popup } from "react-map-gl";
 import {
   WORKFLOW_STATE_CATEGORY_LABELS,
   workflowStateCategoryOptions,
 } from "../../../app/config/workflowOptions";
 import type { WorkflowStateCategory } from "../../../app/entities/Workflow";
+import { cn } from "../../../app/utils/cn";
+import { formatDate } from "../../../app/utils/formatDate";
+// import cityBoundary from "../../../assets/city-boundary.geojson?url";
 import { Spinner } from "../../components/Spinner";
-import cityBoundary from "../../../assets/city-boundary.geojson?url";
 import { useServiceOrdersMapController } from "./useServiceOrdersMapController";
 
 export function ServiceOrdersMapPage() {
@@ -72,19 +72,19 @@ export function ServiceOrdersMapPage() {
           mapStyle="mapbox://styles/mapbox/streets-v12"
           style={{ width: "100%", height: "100%" }}
         >
-          <Source id="city-boundary" type="geojson" data={cityBoundary}>
+          {/* <Source id="city-boundary" type="geojson" data={cityBoundary}>
             <Layer
               id="city-boundary-fill"
               type="fill"
               paint={{ "fill-color": "#94a3b8", "fill-opacity": 0.2 }}
-            />
+            /> */}
 
-            <Layer
+          {/* <Layer
               id="city-boundary-line"
               type="line"
               paint={{ "line-color": "#475569", "line-width": 2 }}
             />
-          </Source>
+          </Source> */}
 
           {points.map((point) => (
             <Marker

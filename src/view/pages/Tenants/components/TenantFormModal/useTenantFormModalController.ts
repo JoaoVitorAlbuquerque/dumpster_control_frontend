@@ -18,6 +18,13 @@ const schema = z.object({
   name: z.string().nonempty("Nome é obrigatório"),
   cnpj: z.string().optional(),
   isActive: z.boolean().optional(),
+  displayName: z.string().optional(),
+  primaryColor: z
+    .union([
+      z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use o formato #RRGGBB"),
+      z.literal(""),
+    ])
+    .optional(),
   adminName: z.string().optional(),
   adminEmail: z
     .union([z.string().email("E-mail inválido"), z.literal("")])
@@ -27,6 +34,18 @@ const schema = z.object({
 });
 
 type FormData = z.infer<typeof schema>;
+
+/** A marca é gravada dentro de `config.branding` pela API. */
+function readBranding(tenant: Tenant | null) {
+  const branding = (tenant?.config as
+    | { branding?: { displayName?: string; primaryColor?: string } }
+    | undefined)?.branding;
+
+  return {
+    displayName: branding?.displayName ?? "",
+    primaryColor: branding?.primaryColor ?? "",
+  };
+}
 
 export function useTenantFormModalController(
   onClose: () => void,
@@ -46,6 +65,7 @@ export function useTenantFormModalController(
       name: tenant?.name ?? "",
       cnpj: tenant?.cnpj ?? "",
       isActive: tenant?.isActive ?? true,
+      ...readBranding(tenant),
       adminName: "",
       adminEmail: "",
       adminCpf: "",
@@ -59,7 +79,9 @@ export function useTenantFormModalController(
       if (tenant) {
         const patch: Record<string, unknown> = {};
 
-        (["name", "cnpj", "isActive"] as const).forEach((key) => {
+        (
+          ["name", "cnpj", "isActive", "displayName", "primaryColor"] as const
+        ).forEach((key) => {
           if (dirtyFields?.[key]) patch[key] = data[key];
         });
 

@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
-import Map, { Layer, Marker, Popup, Source } from "react-map-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
+import { useEffect, useMemo, useState } from "react";
+import Map, { Marker, Popup } from "react-map-gl";
 import { httpClient } from "../../../app/services/httpClient";
 
-import cityGeoJson from "../../../assets/city.geojson?url";
-import cityBoundary from "../../../assets/city-boundary.geojson?url";
+// import cityGeoJson from "../../../assets/city.geojson?url";
+// import cityBoundary from "../../../assets/city-boundary.geojson?url";
 import { MapLegend } from "./components/MapLegend";
 
 type MapPoint = {
@@ -82,7 +82,7 @@ export function RequestsMap() {
       >
         {cityData && (
           <>
-            <Source id="city-boundary" type="geojson" data={cityBoundary}>
+            {/* <Source id="city-boundary" type="geojson" data={cityBoundary}>
               <Layer
                 id="city-boundary-fill"
                 type="fill"
@@ -100,12 +100,12 @@ export function RequestsMap() {
                   "line-width": 2,
                 }}
               />
-            </Source>
+            </Source> */}
 
-            <Source id="city" type="geojson" data={cityGeoJson}>
+            {/* <Source id="city" type="geojson" data={cityGeoJson}>
               <Layer {...cityFillLayer} />
               <Layer {...cityBorderLayer} />
-            </Source>
+            </Source> */}
           </>
         )}
 

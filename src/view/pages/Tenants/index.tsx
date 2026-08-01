@@ -1,4 +1,4 @@
-import { PlusIcon } from "lucide-react";
+import { PlusIcon, Settings } from "lucide-react";
 import { Button } from "../../components/Button";
 import { Spinner } from "../../components/Spinner";
 import { SquarePenIcon } from "../../components/icons/SquarePenIcon";
@@ -24,6 +24,7 @@ export function TenantsPage() {
     tenantBeingEdited,
     tenantBeingDeactivated,
     handleOpenCreateModal,
+    handleOpenDetail,
     handleOpenEditModal,
     handleCloseFormModal,
     handleOpenDeactivateModal,
@@ -55,6 +56,7 @@ export function TenantsPage() {
                 <TableHead>Slug</TableHead>
                 <TableHead>Nome</TableHead>
                 <TableHead>CNPJ</TableHead>
+                <TableHead>Limite</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Ações</TableHead>
               </TableRow>
@@ -70,6 +72,18 @@ export function TenantsPage() {
                     <span
                       className={cn(
                         "text-xs font-semibold",
+                        tenant.hasCityBoundary
+                          ? "text-green-600"
+                          : "text-amber-600",
+                      )}
+                    >
+                      {tenant.hasCityBoundary ? "Configurado" : "Pendente"}
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    <span
+                      className={cn(
+                        "text-xs font-semibold",
                         tenant.isActive === false
                           ? "text-red-600"
                           : "text-green-600",
@@ -80,6 +94,15 @@ export function TenantsPage() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleOpenDetail(tenant)}
+                        className="cursor-pointer text-[#00786f]"
+                        title="Logo e limite geográfico"
+                      >
+                        <Settings className="w-5 h-5" />
+                      </button>
+
                       <button
                         type="button"
                         onClick={() => handleOpenEditModal(tenant)}
@@ -128,10 +151,19 @@ export function TenantsPage() {
               </div>
 
               <p className="text-sm text-gray-600">
-                CNPJ: {tenant.cnpj || "-"}
+                CNPJ: {tenant.cnpj || "-"} · Limite:{" "}
+                {tenant.hasCityBoundary ? "configurado" : "pendente"}
               </p>
 
-              <div className="flex items-center gap-4 pt-2 border-t border-gray-100 mt-2">
+              <div className="flex items-center gap-4 pt-2 border-t border-gray-100 mt-2 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => handleOpenDetail(tenant)}
+                  className="cursor-pointer flex items-center gap-1 text-[#00786f] text-sm"
+                >
+                  <Settings className="w-4 h-4" /> Configurar
+                </button>
+
                 <button
                   type="button"
                   onClick={() => handleOpenEditModal(tenant)}

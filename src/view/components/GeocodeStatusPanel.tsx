@@ -1,4 +1,4 @@
-import { AlertTriangle, MapPin, TriangleAlert } from "lucide-react";
+import { AlertTriangle, CircleHelp, MapPin, TriangleAlert } from "lucide-react";
 import type { GeocodeFields } from "../../app/entities/Geocode";
 import { Spinner } from "./Spinner";
 
@@ -60,6 +60,20 @@ export function GeocodeStatusPanel({
                 O endereço localizado está{" "}
                 <strong>fora da área de atendimento do município</strong>.
                 Confira se está correto.
+              </span>
+            </div>
+          )}
+
+          {/*
+            `null` não é "fora": significa que a prefeitura não tem limite
+            geográfico configurado, então nada foi avaliado.
+          */}
+          {insideCity === null && (
+            <div className="flex items-start gap-2 text-sm text-gray-600 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">
+              <CircleHelp className="w-4 h-4 mt-0.5 shrink-0" />
+              <span>
+                Não foi possível verificar se está dentro do município — a
+                prefeitura ainda não configurou o limite geográfico.
               </span>
             </div>
           )}
