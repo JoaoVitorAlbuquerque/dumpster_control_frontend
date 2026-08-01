@@ -1,5 +1,6 @@
 import "mapbox-gl/dist/mapbox-gl.css";
-import Map, { Marker, Popup } from "react-map-gl";
+import Map, { Layer, Marker, Popup, Source } from "react-map-gl";
+import { useCurrentCityBoundary } from "../../../app/hooks/useCurrentCityBoundary";
 import {
   WORKFLOW_STATE_CATEGORY_LABELS,
   workflowStateCategoryOptions,
@@ -7,7 +8,6 @@ import {
 import type { WorkflowStateCategory } from "../../../app/entities/Workflow";
 import { cn } from "../../../app/utils/cn";
 import { formatDate } from "../../../app/utils/formatDate";
-// import cityBoundary from "../../../assets/city-boundary.geojson?url";
 import { Spinner } from "../../components/Spinner";
 import { useServiceOrdersMapController } from "./useServiceOrdersMapController";
 
@@ -24,6 +24,8 @@ export function ServiceOrdersMapPage() {
   } = useServiceOrdersMapController();
 
   const token = import.meta.env.VITE_MAPBOX_TOKEN as string;
+  // O limite vem da prefeitura (importado do IBGE), não mais de um arquivo local.
+  const { boundary } = useCurrentCityBoundary();
 
   return (
     <div>
@@ -72,19 +74,25 @@ export function ServiceOrdersMapPage() {
           mapStyle="mapbox://styles/mapbox/streets-v12"
           style={{ width: "100%", height: "100%" }}
         >
-          {/* <Source id="city-boundary" type="geojson" data={cityBoundary}>
-            <Layer
-              id="city-boundary-fill"
-              type="fill"
-              paint={{ "fill-color": "#94a3b8", "fill-opacity": 0.2 }}
-            /> */}
+          {boundary && (
+            <Source
+              id="city-boundary"
+              type="geojson"
+              data={boundary.geoJson as never}
+            >
+              <Layer
+                id="city-boundary-fill"
+                type="fill"
+                paint={{ "fill-color": "#94a3b8", "fill-opacity": 0.2 }}
+              />
 
-          {/* <Layer
-              id="city-boundary-line"
-              type="line"
-              paint={{ "line-color": "#475569", "line-width": 2 }}
-            />
-          </Source> */}
+              <Layer
+                id="city-boundary-line"
+                type="line"
+                paint={{ "line-color": "#475569", "line-width": 2 }}
+              />
+            </Source>
+          )}
 
           {points.map((point) => (
             <Marker

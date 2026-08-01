@@ -131,6 +131,9 @@ export const publicNavItems: NavItem[] = [
 ];
 
 export function getVisibleNavItems(items: NavItem[], role: Role | undefined) {
+  // Espelha o RolesGuard da API: SUPER_ADMIN enxerga tudo.
+  if (role === ROLES.SUPER_ADMIN) return items;
+
   return items.filter(
     (item) => item.roles.length === 0 || (role && item.roles.includes(role)),
   );

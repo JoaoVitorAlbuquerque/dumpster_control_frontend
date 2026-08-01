@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../app/hooks/useAuth";
-import type { Role } from "../app/config/roles";
+import { ROLES, type Role } from "../app/config/roles";
 
 interface AuthGuardProps {
   isPrivate: boolean;
@@ -19,7 +19,14 @@ export function AuthGuard({ isPrivate, roles }: AuthGuardProps) {
     return <Navigate to="/admin" replace />;
   }
 
-  if (signedIn && roles && role && !roles.includes(role)) {
+  // Espelha o RolesGuard da API: SUPER_ADMIN passa por qualquer restrição.
+  if (
+    signedIn &&
+    roles &&
+    role &&
+    role !== ROLES.SUPER_ADMIN &&
+    !roles.includes(role)
+  ) {
     return <Navigate to="/admin" replace />;
   }
 
