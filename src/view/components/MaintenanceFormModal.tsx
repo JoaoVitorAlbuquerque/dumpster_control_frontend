@@ -1,26 +1,28 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { maintenancesService } from "../../../../app/services/maintenancesService";
-import { maintenanceTypeOptions } from "../../../../app/config/maintenanceOptions";
-import { getApiErrorMessage } from "../../../../app/utils/getApiErrorMessage";
-import type { MaintenanceType } from "../../../../app/entities/Maintenance";
-import { Modal } from "../../../components/Modal";
-import { Input } from "../../../components/Input";
-import { Select } from "../../../components/Select";
-import { FormTextarea } from "../../../components/FormTextarea";
-import { Button } from "../../../components/Button";
+import { maintenancesService } from "../../app/services/maintenancesService";
+import { maintenanceTypeOptions } from "../../app/config/maintenanceOptions";
+import { getApiErrorMessage } from "../../app/utils/getApiErrorMessage";
+import type { MaintenanceType } from "../../app/entities/Maintenance";
+import { Modal } from "./Modal";
+import { Input } from "./Input";
+import { Select } from "./Select";
+import { FormTextarea } from "./FormTextarea";
+import { Button } from "./Button";
 
 interface MaintenanceFormModalProps {
-  assetOptions: { value: string; label: string }[];
+  /** Ativo de origem: a manutenção é sempre aberta a partir dele. */
+  assetId: string;
+  assetLabel: string;
   onClose(): void;
 }
 
 export function MaintenanceFormModal({
-  assetOptions,
+  assetId,
+  assetLabel,
   onClose,
 }: MaintenanceFormModalProps) {
-  const [assetId, setAssetId] = useState("");
   const [type, setType] = useState<MaintenanceType>("PREVENTIVE");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -47,12 +49,13 @@ export function MaintenanceFormModal({
       queryClient.invalidateQueries({ queryKey: ["maintenances"] });
       queryClient.invalidateQueries({ queryKey: ["assets"] });
       queryClient.invalidateQueries({ queryKey: ["services"] });
+      queryClient.invalidateQueries({ queryKey: ["maintenance-plans"] });
     },
   });
 
   async function handleSubmit() {
-    if (!assetId || !title.trim()) {
-      toast.error("Informe o ativo e o título.");
+    if (!title.trim()) {
+      toast.error("Informe o título da manutenção.");
       return;
     }
 
@@ -61,7 +64,8 @@ export function MaintenanceFormModal({
       toast.success("Manutenção aberta!");
       onClose();
     } catch (error) {
-      // Com startNow, um 409 aqui significa ativo preso a uma OS aberta.
+      // Com startNow, um 409 aqui significa ativo preso a uma OS aberta —
+      // a mensagem da API já cita o protocolo.
       toast.error(getApiErrorMessage(error, "Erro ao abrir a manutenção."));
     }
   }
@@ -69,12 +73,7 @@ export function MaintenanceFormModal({
   return (
     <Modal title="Nova manutenção" open onClose={onClose}>
       <div className="space-y-2">
-        <Select
-          placeholder="Ativo *"
-          value={assetId}
-          onChange={setAssetId}
-          options={assetOptions}
-        />
+        <p className="text-sm text-gray-600">{assetLabel}</p>
 
         <Select
           placeholder="Tipo *"

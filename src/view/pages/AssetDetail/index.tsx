@@ -7,6 +7,7 @@ import { ASSET_KIND_LABELS } from "../../../app/config/assetOptions";
 import { AssetTabs } from "./components/AssetTabs";
 import { AssetAttachmentsTab } from "./components/AssetAttachmentsTab";
 import { AssetHistoryTab } from "./components/AssetHistoryTab";
+import { AssetMaintenanceTab } from "./components/AssetMaintenanceTab";
 import { AssetFuelingTab } from "./components/AssetFuelingTab";
 import { AssetExpensesTab } from "./components/AssetExpensesTab";
 import { AssetCostsTab } from "./components/AssetCostsTab";
@@ -137,6 +138,10 @@ export function AssetDetailPage() {
           {activeTab === "attachments" && <AssetAttachmentsTab assetId={id} />}
 
           {activeTab === "history" && <AssetHistoryTab assetId={id} />}
+
+          {activeTab === "maintenance" && (
+            <AssetMaintenanceTab asset={asset} />
+          )}
 
           {activeTab === "fuel" && <AssetFuelingTab asset={asset} />}
 

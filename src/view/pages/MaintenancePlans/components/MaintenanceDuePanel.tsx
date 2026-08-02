@@ -1,26 +1,26 @@
 import { useState } from "react";
 import { AlertTriangle, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Select } from "../../components/Select";
-import { Spinner } from "../../components/Spinner";
-import { cn } from "../../../app/utils/cn";
-import { formatDate } from "../../../app/utils/formatDate";
-import { useMaintenanceDue } from "../../../app/hooks/useMaintenancePlans";
-import { useAssetCategories } from "../../../app/hooks/useAssetCategories";
+import { Select } from "../../../components/Select";
+import { Spinner } from "../../../components/Spinner";
+import { cn } from "../../../../app/utils/cn";
+import { formatDate } from "../../../../app/utils/formatDate";
+import { useMaintenanceDue } from "../../../../app/hooks/useMaintenancePlans";
+import { useAssetCategories } from "../../../../app/hooks/useAssetCategories";
 import {
   MAINTENANCE_DUE_STATUS_LABELS,
   MAINTENANCE_TYPE_LABELS,
   maintenanceDueStatusOptions,
-} from "../../../app/config/maintenanceOptions";
+} from "../../../../app/config/maintenanceOptions";
 import {
   ASSET_KIND_LABELS,
   assetKindOptions,
-} from "../../../app/config/assetOptions";
+} from "../../../../app/config/assetOptions";
 import type {
   MaintenanceDueItem,
   MaintenanceDueStatus,
-} from "../../../app/entities/Maintenance";
-import type { AssetKind } from "../../../app/entities/Asset";
+} from "../../../../app/entities/Maintenance";
+import type { AssetKind } from "../../../../app/entities/Asset";
 
 const STATUS_CLASS: Record<MaintenanceDueStatus, string> = {
   DUE: "bg-red-100 text-red-800",
@@ -37,7 +37,7 @@ function remainingLabel(value: number | null, unit: string) {
     : `faltam ${value} ${unit}`;
 }
 
-export function MaintenancePlansPage() {
+export function MaintenanceDuePanel() {
   const [status, setStatus] = useState("");
   const [kind, setKind] = useState("");
   const [categoryId, setCategoryId] = useState("");
@@ -50,17 +50,8 @@ export function MaintenancePlansPage() {
   });
 
   return (
-    <div>
-      <div className="mb-4 bg-white rounded-md px-4 py-3">
-        <h1 className="text-lg font-semibold text-gray-800">
-          Manutenções preventivas
-        </h1>
-        <p className="text-sm text-gray-500">
-          O que está vencido, a vencer e em dia — ordenado do mais atrasado.
-        </p>
-      </div>
-
-      <div className="mb-4 bg-white rounded-md px-4 py-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+    <div className="space-y-4">
+      <div className="bg-white rounded-md px-4 py-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
         <Select
           placeholder="Situação"
           value={status}

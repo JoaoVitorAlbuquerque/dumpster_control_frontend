@@ -6,6 +6,7 @@ export type AssetDetailTab =
   | "data"
   | "attachments"
   | "history"
+  | "maintenance"
   | "fuel"
   | "expenses"
   | "costs";
@@ -14,6 +15,7 @@ const TABS: { key: AssetDetailTab; label: string }[] = [
   { key: "data", label: "Dados" },
   { key: "attachments", label: "Anexos" },
   { key: "history", label: "Histórico" },
+  { key: "maintenance", label: "Manutenção" },
   { key: "fuel", label: "Combustível" },
   { key: "expenses", label: "Despesas" },
   { key: "costs", label: "Custos" },

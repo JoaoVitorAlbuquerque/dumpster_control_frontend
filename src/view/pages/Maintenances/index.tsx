@@ -1,4 +1,4 @@
-import { PlayIcon, PlusIcon, XCircle, CheckCircle2 } from "lucide-react";
+import { PlayIcon, XCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "../../components/Button";
 import { Select } from "../../components/Select";
 import { Spinner } from "../../components/Spinner";
@@ -11,7 +11,6 @@ import {
   maintenanceTypeOptions,
 } from "../../../app/config/maintenanceOptions";
 import type { MaintenanceStatus } from "../../../app/entities/Maintenance";
-import { MaintenanceFormModal } from "./components/MaintenanceFormModal";
 import { FinishMaintenanceModal } from "./components/FinishMaintenanceModal";
 import { CancelMaintenanceModal } from "./components/CancelMaintenanceModal";
 import { useMaintenancesPageController } from "./useMaintenancesPageController";
@@ -38,9 +37,6 @@ export function MaintenancesPage() {
     filters,
     handleFilterChange,
     assetOptions,
-    isFormOpen,
-    openForm,
-    closeForm,
     handleStart,
     isStarting,
     finishing,
@@ -51,15 +47,12 @@ export function MaintenancesPage() {
 
   return (
     <div>
-      <div className="mb-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between rounded-md px-4 py-3 gap-3">
+      <div className="mb-4 bg-white rounded-md px-4 py-3">
         <h1 className="text-lg font-semibold text-gray-800">Manutenções</h1>
-
-        <Button type="button" onClick={openForm} className="w-full sm:w-auto">
-          <div className="flex items-center justify-center gap-1">
-            <PlusIcon className="w-4 h-4" />
-            <span>Nova manutenção</span>
-          </div>
-        </Button>
+        <p className="text-sm text-gray-500">
+          Todas as manutenções da frota. Para abrir uma nova, use a aba
+          Manutenção no detalhe do ativo.
+        </p>
       </div>
 
       <div className="mb-4 bg-white rounded-md px-4 py-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -211,10 +204,6 @@ export function MaintenancesPage() {
           </div>
         )}
       </div>
-
-      {isFormOpen && (
-        <MaintenanceFormModal assetOptions={assetOptions} onClose={closeForm} />
-      )}
 
       {finishing && (
         <FinishMaintenanceModal

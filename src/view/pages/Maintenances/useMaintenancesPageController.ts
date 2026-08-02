@@ -13,7 +13,6 @@ const LIMIT = 20;
 export function useMaintenancesPageController() {
   const [page, setPage] = useState(1);
   const [filters, setFilters] = useState<MaintenanceFilters>({});
-  const [isFormOpen, setIsFormOpen] = useState(false);
   const [finishing, setFinishing] = useState<Maintenance | null>(null);
   const [cancelling, setCancelling] = useState<Maintenance | null>(null);
 
@@ -72,9 +71,6 @@ export function useMaintenancesPageController() {
     filters,
     handleFilterChange,
     assetOptions,
-    isFormOpen,
-    openForm: () => setIsFormOpen(true),
-    closeForm: () => setIsFormOpen(false),
     handleStart,
     isStarting,
     finishing,
