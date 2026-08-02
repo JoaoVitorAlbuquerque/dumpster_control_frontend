@@ -7,6 +7,9 @@ import { ASSET_KIND_LABELS } from "../../../app/config/assetOptions";
 import { AssetTabs } from "./components/AssetTabs";
 import { AssetAttachmentsTab } from "./components/AssetAttachmentsTab";
 import { AssetHistoryTab } from "./components/AssetHistoryTab";
+import { AssetFuelingTab } from "./components/AssetFuelingTab";
+import { AssetExpensesTab } from "./components/AssetExpensesTab";
+import { AssetCostsTab } from "./components/AssetCostsTab";
 import { useAssetDetailController } from "./useAssetDetailController";
 
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
@@ -66,7 +69,11 @@ export function AssetDetailPage() {
       </div>
 
       <div className="bg-white rounded-md px-4 pt-2">
-        <AssetTabs active={activeTab} onChange={setActiveTab} />
+        <AssetTabs
+          active={activeTab}
+          onChange={setActiveTab}
+          kind={asset.kind}
+        />
 
         <div className="py-4">
           {activeTab === "data" && (
@@ -130,6 +137,12 @@ export function AssetDetailPage() {
           {activeTab === "attachments" && <AssetAttachmentsTab assetId={id} />}
 
           {activeTab === "history" && <AssetHistoryTab assetId={id} />}
+
+          {activeTab === "fuel" && <AssetFuelingTab asset={asset} />}
+
+          {activeTab === "expenses" && <AssetExpensesTab assetId={id} />}
+
+          {activeTab === "costs" && <AssetCostsTab assetId={id} />}
         </div>
       </div>
     </div>

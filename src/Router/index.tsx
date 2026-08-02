@@ -36,6 +36,9 @@ import { PortalTrack } from "../view/pages/PortalTrack";
 import { PortalProtocol } from "../view/pages/PortalProtocol";
 import { TenantsPage } from "../view/pages/Tenants";
 import { TenantDetailPage } from "../view/pages/TenantDetail";
+import { MaintenancesPage } from "../view/pages/Maintenances";
+import { MaintenancePlansPage } from "../view/pages/MaintenancePlans";
+import { AssetCostsRankingPage } from "../view/pages/AssetCostsRanking";
 import { UsersPage } from "../view/pages/Users";
 import { AcceptInvitePage } from "../view/pages/AcceptInvite";
 
@@ -101,6 +104,12 @@ export function Router() {
             <Route path="assets/new" element={<AssetFormPage />} />
             <Route path="assets/:id" element={<AssetDetailPage />} />
             <Route path="assets/:id/edit" element={<AssetFormPage />} />
+            <Route path="assets/costs" element={<AssetCostsRankingPage />} />
+            <Route path="maintenances" element={<MaintenancesPage />} />
+            <Route
+              path="maintenance-plans"
+              element={<MaintenancePlansPage />}
+            />
             <Route path="report-jobs" element={<ReportJobsPage />} />
             <Route path="service-orders" element={<ServiceOrdersPage />} />
             <Route path="service-orders/map" element={<ServiceOrdersMapPage />} />

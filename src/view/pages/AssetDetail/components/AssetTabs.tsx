@@ -1,22 +1,39 @@
 import { cn } from "../../../../app/utils/cn";
+import { FUELABLE_KINDS } from "../../../../app/config/maintenanceOptions";
+import type { AssetKind } from "../../../../app/entities/Asset";
 
-export type AssetDetailTab = "data" | "attachments" | "history";
+export type AssetDetailTab =
+  | "data"
+  | "attachments"
+  | "history"
+  | "fuel"
+  | "expenses"
+  | "costs";
 
 const TABS: { key: AssetDetailTab; label: string }[] = [
   { key: "data", label: "Dados" },
   { key: "attachments", label: "Anexos" },
   { key: "history", label: "Histórico" },
+  { key: "fuel", label: "Combustível" },
+  { key: "expenses", label: "Despesas" },
+  { key: "costs", label: "Custos" },
 ];
 
 interface AssetTabsProps {
   active: AssetDetailTab;
   onChange(tab: AssetDetailTab): void;
+  /** Abastecimento só existe em veículo e maquinário. */
+  kind?: AssetKind;
 }
 
-export function AssetTabs({ active, onChange }: AssetTabsProps) {
+export function AssetTabs({ active, onChange, kind }: AssetTabsProps) {
+  const tabs = TABS.filter(
+    (tab) => tab.key !== "fuel" || (kind && FUELABLE_KINDS.includes(kind)),
+  );
+
   return (
     <div className="flex items-center gap-1 border-b border-gray-200 overflow-x-auto">
-      {TABS.map((tab) => (
+      {tabs.map((tab) => (
         <button
           key={tab.key}
           type="button"

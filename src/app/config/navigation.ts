@@ -9,6 +9,9 @@ import {
   Building2,
   Landmark,
   Users,
+  Hammer,
+  CalendarClock,
+  DollarSign,
 } from "lucide-react";
 import { ROLES, type Role } from "./roles";
 import { HomeIcon } from "../../view/components/icons/HomeIcon";
@@ -69,6 +72,24 @@ export const authenticatedNavItems: NavItem[] = [
     to: "/asset-categories",
     icon: Tags,
     roles: [ROLES.ADMIN],
+  },
+  {
+    label: "Manutenções",
+    to: "/maintenances",
+    icon: Hammer,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Preventivas",
+    to: "/maintenance-plans",
+    icon: CalendarClock,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  },
+  {
+    label: "Custo por ativo",
+    to: "/assets/costs",
+    icon: DollarSign,
+    roles: [ROLES.ADMIN, ROLES.OPERATOR],
   },
   {
     label: "Relatórios",
