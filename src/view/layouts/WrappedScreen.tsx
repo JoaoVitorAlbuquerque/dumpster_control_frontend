@@ -1,6 +1,7 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import {
   authenticatedNavItems,
+  getActiveNavPath,
   getVisibleNavItems,
   publicNavItems,
 } from "../../app/config/navigation";
@@ -15,10 +16,13 @@ import { UserIcon } from "../components/icons/UserIcon";
 export function WrappedScreen() {
   const { signedIn, role } = useAuth();
   const { tenant } = usePublicTenant();
+  const { pathname } = useLocation();
 
   const visibleNavItems = signedIn
     ? getVisibleNavItems(authenticatedNavItems, role)
     : publicNavItems;
+
+  const activePath = getActiveNavPath(visibleNavItems, pathname);
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
@@ -51,7 +55,12 @@ export function WrappedScreen() {
 
           <nav className="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-2 xl:flex">
             {visibleNavItems.map((item) => (
-              <NavigateLink key={item.to} icon={<item.icon />} linkTo={item.to}>
+              <NavigateLink
+                key={item.to}
+                icon={<item.icon />}
+                linkTo={item.to}
+                isActive={item.to === activePath}
+              >
                 {item.label}
               </NavigateLink>
             ))}
@@ -59,7 +68,11 @@ export function WrappedScreen() {
 
           <div className="hidden shrink-0 xl:flex">
             {!signedIn ? (
-              <NavigateLink icon={<UserIcon />} linkTo="/login">
+              <NavigateLink
+                icon={<UserIcon />}
+                linkTo="/login"
+                isActive={pathname === "/login"}
+              >
                 Log-in
               </NavigateLink>
             ) : (

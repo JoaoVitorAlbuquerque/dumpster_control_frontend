@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { NavigateLink } from "./NavigateLink";
-import type { NavItem } from "../../app/config/navigation";
+import { getActiveNavPath, type NavItem } from "../../app/config/navigation";
 
 interface MobileMenuProps {
   signedIn: boolean;
@@ -11,6 +12,9 @@ interface MobileMenuProps {
 export function MobileMenu({ signedIn, navItems }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
+
+  const activePath = getActiveNavPath(navItems, pathname);
 
   const handleOutsideClick = (e: React.MouseEvent) => {
     if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
@@ -40,6 +44,7 @@ export function MobileMenu({ signedIn, navItems }: MobileMenuProps) {
               <NavigateLink
                 key={item.to}
                 linkTo={item.to}
+                isActive={item.to === activePath}
                 onClick={() => setOpen(false)}
               >
                 {item.label}
@@ -47,7 +52,11 @@ export function MobileMenu({ signedIn, navItems }: MobileMenuProps) {
             ))}
 
             {!signedIn && (
-              <NavigateLink linkTo="/login" onClick={() => setOpen(false)}>
+              <NavigateLink
+                linkTo="/login"
+                isActive={pathname === "/login"}
+                onClick={() => setOpen(false)}
+              >
                 Log-in
               </NavigateLink>
             )}

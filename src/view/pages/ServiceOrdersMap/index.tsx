@@ -1,14 +1,15 @@
 import "mapbox-gl/dist/mapbox-gl.css";
 import Map, { Layer, Marker, Popup, Source } from "react-map-gl";
-import { useCurrentCityBoundary } from "../../../app/hooks/useCurrentCityBoundary";
 import {
   WORKFLOW_STATE_CATEGORY_LABELS,
   workflowStateCategoryOptions,
 } from "../../../app/config/workflowOptions";
 import type { WorkflowStateCategory } from "../../../app/entities/Workflow";
+import { useCurrentCityBoundary } from "../../../app/hooks/useCurrentCityBoundary";
 import { cn } from "../../../app/utils/cn";
 import { formatDate } from "../../../app/utils/formatDate";
 import { Spinner } from "../../components/Spinner";
+import { MapLegend } from "./components/MapLegend";
 import { useServiceOrdersMapController } from "./useServiceOrdersMapController";
 
 export function ServiceOrdersMapPage() {
@@ -175,6 +176,8 @@ export function ServiceOrdersMapPage() {
             </Popup>
           )}
         </Map>
+
+        <MapLegend />
 
         {isLoading && (
           <div className="absolute inset-0 bg-white/60 flex items-center justify-center">

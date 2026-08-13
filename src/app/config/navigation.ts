@@ -151,6 +151,25 @@ export const publicNavItems: NavItem[] = [
   },
 ];
 
+/**
+ * Qual item do menu representa a rota atual. As rotas se aninham (`/assets` e
+ * `/assets/costs`, `/service-orders` e `/service-orders/map`), então vence o
+ * `to` mais específico entre os que casam. `/` só casa exato, senão marcaria
+ * o Home em qualquer tela.
+ */
+export function getActiveNavPath(items: NavItem[], pathname: string) {
+  return items
+    .filter(
+      (item) =>
+        pathname === item.to ||
+        (item.to !== "/" && pathname.startsWith(`${item.to}/`)),
+    )
+    .reduce<string | null>(
+      (best, item) => (best && best.length >= item.to.length ? best : item.to),
+      null,
+    );
+}
+
 export function getVisibleNavItems(items: NavItem[], role: Role | undefined) {
   // Espelha o RolesGuard da API: SUPER_ADMIN enxerga tudo.
   if (role === ROLES.SUPER_ADMIN) return items;
