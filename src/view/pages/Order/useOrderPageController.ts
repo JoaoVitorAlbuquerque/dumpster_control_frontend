@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
 import toast from "react-hot-toast";
+import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import type { Request } from "../../../app/entities/Request";
-import { useReportJobIds } from "../../../app/hooks/useReportJobIds";
 import { useRequests } from "../../../app/hooks/useRequests";
 import { httpClient } from "../../../app/services/httpClient";
 import { reportsService } from "../../../app/services/reportsService";
@@ -29,7 +29,7 @@ export function useOrderPageController() {
   const [selectedForPdf, setSelectedForPdf] = useState<Set<string>>(new Set());
   const [isTodayFilterActive, setIsTodayFilterActive] = useState(false);
   const [isLoadingDownloadPdf, setIsLoadingDownloadPdf] = useState(false);
-  const { addJobId } = useReportJobIds();
+  const queryClient = useQueryClient();
   const [isGeneratingAsyncReport, setIsGeneratingAsyncReport] = useState(false);
 
   const toggleSelectForPdf = useCallback((id: string) => {
@@ -248,12 +248,13 @@ export function useOrderPageController() {
     try {
       setIsGeneratingAsyncReport(true);
 
-      const job = await reportsService.create({
+      await reportsService.create({
         type: "APPROVED_PDF",
         filters: { ids: [...selectedForPdf] },
       });
 
-      addJobId(job.id);
+      // A tela de Relatórios lê da API; basta marcar a listagem como obsoleta.
+      queryClient.invalidateQueries({ queryKey: ["reports"] });
       toast.success(
         "Relatório sendo gerado! Acompanhe o status em Relatórios.",
       );

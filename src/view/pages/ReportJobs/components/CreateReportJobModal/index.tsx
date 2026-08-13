@@ -6,13 +6,9 @@ import { useCreateReportJobModalController } from "./useCreateReportJobModalCont
 
 interface CreateReportJobModalProps {
   onClose(): void;
-  onCreated(jobId: string): void;
 }
 
-export function CreateReportJobModal({
-  onClose,
-  onCreated,
-}: CreateReportJobModalProps) {
+export function CreateReportJobModal({ onClose }: CreateReportJobModalProps) {
   const {
     startDate,
     setStartDate,
@@ -23,7 +19,7 @@ export function CreateReportJobModal({
     statusOptions,
     isLoading,
     handleSubmit,
-  } = useCreateReportJobModalController(onCreated, onClose);
+  } = useCreateReportJobModalController(onClose);
 
   return (
     <Modal title="Gerar relatório" open onClose={onClose}>
