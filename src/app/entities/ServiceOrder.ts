@@ -28,6 +28,8 @@ export interface ServiceOrderEvent {
   fromState?: { id: string; name: string };
   toState: { id: string; name: string };
   note?: string;
+  /** Conta que executou a ação. `null` quando veio do portal do cidadão. */
+  actorAccountId?: string | null;
   createdAt: string;
 }
 

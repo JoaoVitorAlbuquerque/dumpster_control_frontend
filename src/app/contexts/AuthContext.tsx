@@ -1,15 +1,15 @@
-import { createContext, useCallback, useEffect, useState } from "react";
-import { localStorageKeys } from "../config/localStorageKeys";
 import { useQuery } from "@tanstack/react-query";
-import { usersService } from "../services/usersService.ts";
-import { authService } from "../services/authService";
-import { SESSION_EXPIRED_EVENT } from "../services/httpClient";
-import { decodeAccessToken } from "../utils/decodeAccessToken";
+import { createContext, useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { LauchScreen } from "../../view/components/LauchScreen.tsx";
-import type { User } from "../entities/User.ts";
+import { localStorageKeys } from "../config/localStorageKeys";
 import type { Role } from "../config/roles";
+import type { User } from "../entities/User.ts";
 import { useTenant } from "../hooks/useTenant";
+import { authService } from "../services/authService";
+import { SESSION_EXPIRED_EVENT } from "../services/httpClient";
+import { usersService } from "../services/usersService.ts";
+import { decodeAccessToken } from "../utils/decodeAccessToken";
 
 interface AuthContextValue {
   signedIn: boolean;
@@ -50,13 +50,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [setTenantId]);
 
-  const { isError, isFetching, isSuccess, data } = useQuery({
-    queryKey: ["users", "me"],
-    queryFn: () => usersService.me(),
-    enabled: signedIn,
-    staleTime: Infinity,
-  });
-
   const handleSessionExpired = useCallback(() => {
     setRole(undefined);
     setTenantId(undefined);
@@ -65,6 +58,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return false;
     });
   }, [setTenantId]);
+
+  const { isFetching, isSuccess, data } = useQuery({
+    queryKey: ["users", "me"],
+    // A derrubada da sessão mora aqui, e não num efeito que observa `isError`:
+    // a falha é um evento da requisição, não um estado a sincronizar. Com
+    // `retry: false` no QueryClient, isto roda uma vez por tentativa falha.
+    queryFn: async () => {
+      try {
+        return await usersService.me();
+      } catch (error) {
+        handleSessionExpired();
+        throw error;
+      }
+    },
+    enabled: signedIn,
+    staleTime: Infinity,
+  });
 
   const signin = useCallback(
     (accessToken: string, refreshToken: string) => {
@@ -102,12 +112,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       window.removeEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
     };
   }, [handleSessionExpired]);
-
-  useEffect(() => {
-    if (isError) {
-      handleSessionExpired();
-    }
-  }, [isError, handleSessionExpired]);
 
   return (
     <AuthContext.Provider

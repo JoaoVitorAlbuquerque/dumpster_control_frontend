@@ -60,8 +60,26 @@ export interface AssetAttachment {
   createdAt: string;
 }
 
+export type AssetEventType =
+  | "CREATED"
+  | "UPDATED"
+  | "STATUS_CHANGED"
+  | "MOVED"
+  | "RESPONSIBLE_CHANGED"
+  | "ATTACHMENT_ADDED"
+  | "ASSIGNED"
+  | "RELEASED"
+  | "MAINTENANCE_STARTED"
+  | "MAINTENANCE_FINISHED"
+  | "FUELED";
+
 export interface AssetEvent {
   id: string;
-  description: string;
+  type: AssetEventType;
+  actorAccountId?: string | null;
+  note?: string | null;
+  /** Instantâneo antes/depois; o conteúdo varia conforme o `type`. */
+  before?: Record<string, unknown> | null;
+  after?: Record<string, unknown> | null;
   createdAt: string;
 }

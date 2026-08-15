@@ -29,10 +29,16 @@ export function WrappedScreen() {
       <header className="w-full bg-white shadow-md">
         <div className="mx-auto flex w-full max-w-7xl min-w-0 items-center justify-between gap-4 px-4 py-3 md:px-8">
           <div className="flex shrink-0 items-center gap-3">
+            {/*
+              O PNG é quadrado e a arte ocupa só ~55% da altura, então ele
+              aparentava ser menor que a logo da prefeitura mesmo com uma altura
+              maior. A altura compensa a margem transparente e o `-my` devolve
+              esse excedente ao layout, para o cabeçalho não crescer junto.
+            */}
             <img
               src={logo}
               alt="UrbanOps"
-              className="h-10 shrink-0 object-contain select-none md:h-18"
+              className="-my-2 h-16 shrink-0 object-contain select-none md:-my-3 md:h-25"
             />
 
             {/* A logo da prefeitura só entra nas telas de quem está logado. */}
