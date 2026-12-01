@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
+import type { ServiceOrderDivergence } from "../../../app/entities/ServiceOrder";
 import type { WorkflowStateCategory } from "../../../app/entities/Workflow";
 import { useServiceOrder } from "../../../app/hooks/useServiceOrder";
 import { useService } from "../../../app/hooks/useService";
@@ -29,6 +30,9 @@ export function useServiceOrderDetailController() {
   const [isAssignModalOpen, setIsAssignModalOpen] = useState(false);
   const [isTransitionModalOpen, setIsTransitionModalOpen] = useState(false);
   const [isAssetModalOpen, setIsAssetModalOpen] = useState(false);
+  const [isDivergenceModalOpen, setIsDivergenceModalOpen] = useState(false);
+  const [resolvingDivergence, setResolvingDivergence] =
+    useState<ServiceOrderDivergence | null>(null);
 
   const queryClient = useQueryClient();
   const { isPending: isRemovingAsset, mutateAsync: removeAssetAsync } =
@@ -48,6 +52,9 @@ export function useServiceOrderDetailController() {
   }
 
   const currentStateId = serviceOrder?.currentState.id;
+
+  const divergences = serviceOrder?.divergences ?? [];
+  const hasOpenDivergence = divergences.some((item) => item.isOpen);
 
   const validTransitions: ValidTransition[] = (workflow?.transitions ?? [])
     .filter((transition) => transition.fromStateId === currentStateId)
@@ -107,6 +114,13 @@ export function useServiceOrderDetailController() {
     handleCloseAssetModal: () => setIsAssetModalOpen(false),
     handleRemoveAsset,
     isRemovingAsset,
+    divergences,
+    hasOpenDivergence,
+    isDivergenceModalOpen,
+    handleOpenDivergenceModal: () => setIsDivergenceModalOpen(true),
+    handleCloseDivergenceModal: () => setIsDivergenceModalOpen(false),
+    resolvingDivergence,
+    setResolvingDivergence,
     handleBack,
   };
 }

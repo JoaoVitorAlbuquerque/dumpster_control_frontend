@@ -1,5 +1,4 @@
 import { Button } from "../../components/Button";
-import { DevlandLogo } from "../../components/icons/DevlandLogo";
 import { Input } from "../../components/Input";
 import { useForgotPasswordController } from "./useForgotPasswordController";
 
@@ -35,10 +34,6 @@ export function ForgotPassword() {
           >
             Enviar link para resetar senha
           </Button>
-
-          <div className="flex items-center justify-end mt-4">
-            <DevlandLogo />
-          </div>
         </div>
       </form>
     </div>

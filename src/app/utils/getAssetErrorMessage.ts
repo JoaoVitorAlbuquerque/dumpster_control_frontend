@@ -35,11 +35,25 @@ const MESSAGE_MAP: { match: string; message: string }[] = [
 ];
 
 /**
- * Traduz os erros de atribuição de ativo descritos no contrato da API.
- * Cai na mensagem da própria API quando o caso não é um dos previstos.
+ * O 409 de divergência lista os motivos que travam a OS — a parte informativa
+ * da mensagem. Um texto fixo em PT-BR jogaria isso fora, então os motivos são
+ * extraídos e recolocados.
+ */
+const BLOCKED_PATTERN = /open divergence\(s\): ([\s\S]*?)\. Resolve them/i;
+
+/**
+ * Traduz os erros de atribuição de ativo e de transição descritos no contrato
+ * da API. Cai na mensagem da própria API quando o caso não é um dos previstos.
  */
 export function getAssetErrorMessage(error: unknown): string {
   const raw = getApiErrorMessage(error, "");
+
+  const blocked = raw.match(BLOCKED_PATTERN);
+
+  if (blocked) {
+    return `A OS está travada por divergência: ${blocked[1]}. Resolva a pendência para avançar, ou cancele a OS.`;
+  }
+
   const known = MESSAGE_MAP.find(({ match }) =>
     raw.toLowerCase().includes(match),
   );

@@ -1,25 +1,25 @@
-import type { ComponentType } from "react";
 import {
+  Building2,
+  CalendarClock,
+  ClipboardList,
+  DollarSign,
+  FileSpreadsheet,
+  Hammer,
+  Landmark,
   Package,
   Tags,
-  FileSpreadsheet,
-  Wrench,
-  Workflow as WorkflowIcon,
-  ClipboardList,
-  Building2,
-  Landmark,
   Users,
-  Hammer,
-  CalendarClock,
-  DollarSign,
+  Workflow as WorkflowIcon,
+  Wrench,
 } from "lucide-react";
-import { ROLES, type Role } from "./roles";
+import type { ComponentType } from "react";
 import { HomeIcon } from "../../view/components/icons/HomeIcon";
-import { SquarePlusIcon } from "../../view/components/icons/SquarePlusIcon";
-import { SheetIcon } from "../../view/components/icons/SheetIcon";
-import { TriangleAlertIcon } from "../../view/components/icons/TriangleAlertIcon";
-import { SearchIcon } from "../../view/components/icons/SearchIcon";
 import { MapPinned } from "../../view/components/icons/MapPinned";
+import { SearchIcon } from "../../view/components/icons/SearchIcon";
+import { SheetIcon } from "../../view/components/icons/SheetIcon";
+import { SquarePlusIcon } from "../../view/components/icons/SquarePlusIcon";
+import { TriangleAlertIcon } from "../../view/components/icons/TriangleAlertIcon";
+import { ROLES, type Role } from "./roles";
 
 export interface NavItem {
   label: string;
@@ -164,10 +164,9 @@ export function getActiveNavPath(items: NavItem[], pathname: string) {
         pathname === item.to ||
         (item.to !== "/" && pathname.startsWith(`${item.to}/`)),
     )
-    .reduce<string | null>(
-      (best, item) => (best && best.length >= item.to.length ? best : item.to),
-      null,
-    );
+    .reduce<
+      string | null
+    >((best, item) => (best && best.length >= item.to.length ? best : item.to), null);
 }
 
 export function getVisibleNavItems(items: NavItem[], role: Role | undefined) {

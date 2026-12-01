@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Button } from "../../components/Button";
-import { DevlandLogo } from "../../components/icons/DevlandLogo";
 import { Input } from "../../components/Input";
 import { useLoginController } from "./useLoginController";
 
@@ -46,12 +45,12 @@ export function Login() {
           <div className="flex items-center justify-between mt-4">
             <Link
               to="/forgot-password"
-              className="text-sm text-gray-600 hover:text-gray-900 cursor-pointer"
+              className="text-sm text-gray-600 hover:text-gray-900 cursor-pointer -bottom-3 underline"
             >
               Esqueci senha
             </Link>
 
-            <DevlandLogo />
+            {/* <DevlandLogo /> */}
           </div>
         </div>
       </form>

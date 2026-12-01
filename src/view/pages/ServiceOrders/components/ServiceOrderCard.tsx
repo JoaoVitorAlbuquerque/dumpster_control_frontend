@@ -1,4 +1,4 @@
-import { Truck } from "lucide-react";
+import { AlertTriangle, Truck } from "lucide-react";
 import type { ServiceOrder } from "../../../../app/entities/ServiceOrder";
 import { cn } from "../../../../app/utils/cn";
 import { formatDate } from "../../../../app/utils/formatDate";
@@ -14,7 +14,10 @@ export function ServiceOrderCard({ order, onClick }: ServiceOrderCardProps) {
     <button
       type="button"
       onClick={() => onClick(order)}
-      className="w-full text-left bg-white rounded-xl p-3 shadow-sm space-y-2 cursor-pointer hover:bg-gray-50 transition-colors"
+      className={cn(
+        "w-full text-left bg-white rounded-xl p-3 shadow-sm space-y-2 cursor-pointer hover:bg-gray-50 transition-colors",
+        order.hasOpenDivergence && "border-2 border-red-600",
+      )}
     >
       <div className="flex items-start justify-between gap-2">
         <span className="font-medium text-gray-800 text-sm">
@@ -38,6 +41,14 @@ export function ServiceOrderCard({ order, onClick }: ServiceOrderCardProps) {
           </span>
         )}
       </div>
+
+      {/* A listagem só recebe o sinalizador; os motivos ficam no detalhe. */}
+      {order.hasOpenDivergence && (
+        <span className="flex w-fit items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+          <AlertTriangle className="w-3 h-3" />
+          Travada
+        </span>
+      )}
 
       {order.address && (
         <p className="text-xs text-gray-500 truncate">{order.address}</p>

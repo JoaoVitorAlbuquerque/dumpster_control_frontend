@@ -1,3 +1,4 @@
+import { TriangleAlert } from "lucide-react";
 import { cn } from "../../../../../app/utils/cn";
 import { Modal } from "../../../../components/Modal";
 import { FormTextarea } from "../../../../components/FormTextarea";
@@ -8,12 +9,15 @@ import { useTransitionServiceOrderModalController } from "./useTransitionService
 interface TransitionServiceOrderModalProps {
   orderId: string;
   validTransitions: ValidTransition[];
+  /** Com divergência aberta a API recusa tudo, menos o cancelamento. */
+  hasOpenDivergence: boolean;
   onClose(): void;
 }
 
 export function TransitionServiceOrderModal({
   orderId,
   validTransitions,
+  hasOpenDivergence,
   onClose,
 }: TransitionServiceOrderModalProps) {
   const {
@@ -33,6 +37,16 @@ export function TransitionServiceOrderModal({
   return (
     <Modal title="Avançar status" open onClose={onClose}>
       <div className="space-y-3">
+        {hasOpenDivergence && (
+          <p className="flex items-start gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            <TriangleAlert className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+            <span>
+              Esta OS tem divergência em aberto. Resolva a pendência para
+              avançar — só o cancelamento é aceito enquanto isso.
+            </span>
+          </p>
+        )}
+
         <span className="text-sm font-semibold text-gray-700">
           Próximo estado
         </span>

@@ -23,14 +23,72 @@ export interface ServiceOrderStateSummary {
   order: number;
 }
 
+export type ServiceOrderEventType =
+  | "CREATED"
+  | "TRANSITION"
+  | "ASSIGNED"
+  | "SCHEDULED"
+  | "COMMENT"
+  | "RATED"
+  | "ASSET_ASSIGNED"
+  | "ASSET_RELEASED"
+  | "DIVERGENCE_OPENED"
+  | "DIVERGENCE_RESOLVED";
+
 export interface ServiceOrderEvent {
   id: string;
-  fromState?: { id: string; name: string };
-  toState: { id: string; name: string };
-  note?: string;
+  type: ServiceOrderEventType;
+  /**
+   * Só transições carregam os dois lados. Nos eventos de divergência a API
+   * preenche `fromState` com a etapa atual e deixa `toState` nulo — a OS não
+   * anda, então uma seta seria mentira.
+   */
+  fromState?: { id: string; name: string } | null;
+  toState?: { id: string; name: string } | null;
+  note?: string | null;
   /** Conta que executou a ação. `null` quando veio do portal do cidadão. */
   actorAccountId?: string | null;
   createdAt: string;
+}
+
+export interface ServiceOrderTimingStep {
+  stateId: string;
+  /** `null` se o estado foi removido do workflow depois. */
+  stateName: string | null;
+  category: WorkflowStateCategory | null;
+  enteredAt: string;
+  leftAt: string | null;
+  /**
+   * `null` na etapa final: a OS descansa nela para sempre, então duração não se
+   * aplica. Não é zero — não renderize "0 horas".
+   */
+  elapsedHours: number | null;
+  /** Horas travadas dentro de `elapsedHours`. Nunca subtraia uma da outra. */
+  blockedHours: number;
+  isCurrent: boolean;
+}
+
+export interface ServiceOrderTiming {
+  steps: ServiceOrderTimingStep[];
+  /** Da abertura até o estado final, ou até agora enquanto a OS corre. */
+  totalHours: number | null;
+  totalBlockedHours: number;
+  isFinished: boolean;
+}
+
+export interface ServiceOrderDivergence {
+  id: string;
+  reason: string;
+  resolution?: string | null;
+  isOpen: boolean;
+  /** Até a resolução, ou até agora se ainda estiver aberta. */
+  durationHours: number;
+  openedBy?: { id: string; name: string } | null;
+  resolvedBy?: { id: string; name: string } | null;
+  /** A etapa em que foi aberta. Só vem no detalhe da OS. */
+  state?: { id: string; name: string } | null;
+  createdAt: string;
+  resolvedAt?: string | null;
 }
 
 export interface ServiceOrder extends GeocodeFields {
@@ -59,4 +117,9 @@ export interface ServiceOrder extends GeocodeFields {
   createdAt: string;
   updatedAt: string;
   events?: ServiceOrderEvent[];
+  /** Só no detalhe: a listagem não carrega os eventos de cada OS. */
+  timing?: ServiceOrderTiming;
+  divergences?: ServiceOrderDivergence[];
+  /** Só na listagem: sinaliza OS travada sem carregar as divergências. */
+  hasOpenDivergence?: boolean;
 }

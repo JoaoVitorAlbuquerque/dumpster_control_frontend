@@ -1,6 +1,13 @@
-import { ArrowLeft, ArrowRightCircle, Truck, UserPlus } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRightCircle,
+  Truck,
+  UserPlus,
+} from "lucide-react";
 import { cn } from "../../../app/utils/cn";
 import { formatDate } from "../../../app/utils/formatDate";
+import { formatHours, formatHoursShort } from "../../../app/utils/formatHours";
 import {
   ASSET_KIND_LABELS,
   ASSET_STATUS_LABELS,
@@ -11,6 +18,8 @@ import { GeocodeStatusPanel } from "../../components/GeocodeStatusPanel";
 import { Spinner } from "../../components/Spinner";
 import { AssetServiceOrderModal } from "./components/AssetServiceOrderModal";
 import { AssignServiceOrderModal } from "./components/AssignServiceOrderModal";
+import { DivergenceFormModal } from "./components/DivergenceFormModal";
+import { ServiceOrderDivergences } from "./components/ServiceOrderDivergences";
 import { ServiceOrderTimeline } from "./components/ServiceOrderTimeline";
 import { TransitionServiceOrderModal } from "./components/TransitionServiceOrderModal";
 import { useServiceOrderDetailController } from "./useServiceOrderDetailController";
@@ -43,6 +52,13 @@ export function ServiceOrderDetailPage() {
     handleCloseAssetModal,
     handleRemoveAsset,
     isRemovingAsset,
+    divergences,
+    hasOpenDivergence,
+    isDivergenceModalOpen,
+    handleOpenDivergenceModal,
+    handleCloseDivergenceModal,
+    resolvingDivergence,
+    setResolvingDivergence,
     handleBack,
   } = useServiceOrderDetailController();
 
@@ -86,6 +102,13 @@ export function ServiceOrderDetailPage() {
                 )}
               >
                 {serviceOrder.priority === "HIGH" ? "Alta" : "Baixa"}
+              </span>
+            )}
+
+            {hasOpenDivergence && (
+              <span className="flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                <AlertTriangle className="w-3 h-3" />
+                Travada
               </span>
             )}
           </div>
@@ -137,6 +160,34 @@ export function ServiceOrderDetailPage() {
               serviceOrder.completedAt
                 ? formatDate(new Date(serviceOrder.completedAt))
                 : undefined
+            }
+          />
+          {/*
+            Horas corridas — relógio de parede, sem descontar noite nem fim de
+            semana. Para de contar quando a OS chega ao estado final.
+          */}
+          <Field
+            label="Tempo total"
+            value={
+              formatHours(serviceOrder.timing?.totalHours) && (
+                <>
+                  {formatHours(serviceOrder.timing?.totalHours)}
+                  {serviceOrder.timing?.isFinished === false && (
+                    <span className="text-xs text-gray-500">
+                      {" "}
+                      (em andamento)
+                    </span>
+                  )}
+                  {!!serviceOrder.timing?.totalBlockedHours && (
+                    <span className="text-xs text-amber-700">
+                      {" "}
+                      ·{" "}
+                      {formatHoursShort(serviceOrder.timing.totalBlockedHours)}{" "}
+                      em divergência
+                    </span>
+                  )}
+                </>
+              )
             }
           />
           <Field label="Descrição" value={serviceOrder.description} />
@@ -213,9 +264,19 @@ export function ServiceOrderDetailPage() {
           />
         </div>
 
+        <ServiceOrderDivergences
+          divergences={divergences}
+          isFinished={serviceOrder.currentState.isFinal ?? false}
+          onOpen={handleOpenDivergenceModal}
+          onResolve={setResolvingDivergence}
+        />
+
         <div>
           <h2 className="text-lg font-bold text-gray-800 mb-2">Timeline</h2>
-          <ServiceOrderTimeline events={serviceOrder.events ?? []} />
+          <ServiceOrderTimeline
+            events={serviceOrder.events ?? []}
+            timing={serviceOrder.timing}
+          />
         </div>
       </div>
 
@@ -230,7 +291,24 @@ export function ServiceOrderDetailPage() {
         <TransitionServiceOrderModal
           orderId={id}
           validTransitions={validTransitions}
+          hasOpenDivergence={hasOpenDivergence}
           onClose={handleCloseTransitionModal}
+        />
+      )}
+
+      {isDivergenceModalOpen && (
+        <DivergenceFormModal
+          orderId={id}
+          onClose={handleCloseDivergenceModal}
+        />
+      )}
+
+      {resolvingDivergence && (
+        <DivergenceFormModal
+          key={resolvingDivergence.id}
+          orderId={id}
+          divergence={resolvingDivergence}
+          onClose={() => setResolvingDivergence(null)}
         />
       )}
 

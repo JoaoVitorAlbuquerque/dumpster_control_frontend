@@ -95,7 +95,7 @@ export function WrappedScreen() {
       </main>
 
       <footer className="w-full bg-white px-4 py-3 text-center text-sm shadow-2xl">
-        Developed by <span className="text-gray-800 font-bold">CodeLand</span> -
+        Developed by <span className="text-gray-800 font-bold">UrbanOps</span> -
         Todos os direitos reservados®
       </footer>
     </div>

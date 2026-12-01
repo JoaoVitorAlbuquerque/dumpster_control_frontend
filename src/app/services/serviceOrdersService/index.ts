@@ -9,6 +9,8 @@ import { assign } from "./assign";
 import { assignAsset } from "./assignAsset";
 import { removeAsset } from "./removeAsset";
 import { transition } from "./transition";
+import { openDivergence } from "./openDivergence";
+import { resolveDivergence } from "./resolveDivergence";
 
 export const serviceOrdersService = {
   create,
@@ -22,4 +24,6 @@ export const serviceOrdersService = {
   assignAsset,
   removeAsset,
   transition,
+  openDivergence,
+  resolveDivergence,
 };
