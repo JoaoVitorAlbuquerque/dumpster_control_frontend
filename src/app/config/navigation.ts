@@ -16,8 +16,8 @@ import type { ComponentType } from "react";
 import { HomeIcon } from "../../view/components/icons/HomeIcon";
 import { MapPinned } from "../../view/components/icons/MapPinned";
 import { SearchIcon } from "../../view/components/icons/SearchIcon";
-import { SheetIcon } from "../../view/components/icons/SheetIcon";
-import { SquarePlusIcon } from "../../view/components/icons/SquarePlusIcon";
+// import { SheetIcon } from "../../view/components/icons/SheetIcon";
+// import { SquarePlusIcon } from "../../view/components/icons/SquarePlusIcon";
 import { TriangleAlertIcon } from "../../view/components/icons/TriangleAlertIcon";
 import { ROLES, type Role } from "./roles";
 
@@ -31,18 +31,18 @@ export interface NavItem {
 
 export const authenticatedNavItems: NavItem[] = [
   { label: "Home", to: "/", icon: HomeIcon, roles: [] },
-  {
-    label: "Solicitar Caçamba",
-    to: "/orders",
-    icon: SquarePlusIcon,
-    roles: [ROLES.ADMIN, ROLES.OPERATOR],
-  },
-  {
-    label: "Pedidos",
-    to: "/reports",
-    icon: SheetIcon,
-    roles: [ROLES.ADMIN, ROLES.OPERATOR],
-  },
+  // {
+  //   label: "Solicitar Caçamba",
+  //   to: "/orders",
+  //   icon: SquarePlusIcon,
+  //   roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  // },
+  // {
+  //   label: "Pedidos",
+  //   to: "/reports",
+  //   icon: SheetIcon,
+  //   roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  // },
   {
     label: "Alertas",
     to: "/abuse-monitoring",
@@ -55,12 +55,12 @@ export const authenticatedNavItems: NavItem[] = [
     icon: SearchIcon,
     roles: [ROLES.ADMIN, ROLES.OPERATOR],
   },
-  {
-    label: "Mapa",
-    to: "/map",
-    icon: MapPinned,
-    roles: [ROLES.ADMIN, ROLES.OPERATOR],
-  },
+  // {
+  //   label: "Mapa",
+  //   to: "/map",
+  //   icon: MapPinned,
+  //   roles: [ROLES.ADMIN, ROLES.OPERATOR],
+  // },
   {
     label: "Ativos",
     to: "/assets",
