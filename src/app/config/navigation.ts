@@ -136,19 +136,19 @@ export const authenticatedNavItems: NavItem[] = [
 ];
 
 export const publicNavItems: NavItem[] = [
-  { label: "Solicitar Caçamba", to: "/", icon: SquarePlusIcon, roles: [] },
+  // { label: "Solicitar Caçamba", to: "/", icon: SquarePlusIcon, roles: [] },
   {
     label: "Portal de Serviços",
     to: "/portal",
     icon: Building2,
     roles: [],
   },
-  {
-    label: "Consultar Protocolo",
-    to: "/consult-protocol",
-    icon: SearchIcon,
-    roles: [],
-  },
+  // {
+  //   label: "Consultar Protocolo",
+  //   to: "/consult-protocol",
+  //   icon: SearchIcon,
+  //   roles: [],
+  // },
 ];
 
 /**
