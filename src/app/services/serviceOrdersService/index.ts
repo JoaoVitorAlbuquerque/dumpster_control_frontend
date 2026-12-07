@@ -4,6 +4,8 @@ import { getById } from "./getById";
 import { getForMap } from "./getForMap";
 import { getAnalytics } from "./getAnalytics";
 import { getAbuseReport } from "./getAbuseReport";
+import { exportSelectedPdf } from "./exportSelectedPdf";
+import { exportTodayPdf } from "./exportTodayPdf";
 import { exportAbuseReport } from "./exportAbuseReport";
 import { assign } from "./assign";
 import { assignAsset } from "./assignAsset";
@@ -20,6 +22,8 @@ export const serviceOrdersService = {
   getAnalytics,
   getAbuseReport,
   exportAbuseReport,
+  exportSelectedPdf,
+  exportTodayPdf,
   assign,
   assignAsset,
   removeAsset,

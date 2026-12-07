@@ -2,7 +2,7 @@ import z from "zod";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { serviceOrdersService } from "../../../app/services/serviceOrdersService";
 import { useServices } from "../../../app/hooks/useServices";
@@ -34,6 +34,7 @@ export const serviceOrderPriorityOptions = [
 export function useServiceOrderFormController() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [searchParams] = useSearchParams();
   const { services } = useServices();
 
   const {
@@ -45,6 +46,8 @@ export function useServiceOrderFormController() {
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
+    // Vindo da tela de um serviço (`?serviceId=`), a OS já nasce nele.
+    defaultValues: { serviceId: searchParams.get("serviceId") ?? "" },
   });
 
   // A lista de ativos elegíveis depende do serviço escolhido.
@@ -92,7 +95,7 @@ export function useServiceOrderFormController() {
 
       queryClient.invalidateQueries({ queryKey: ["service-orders"] });
       toast.success("Ordem de serviço aberta com sucesso!");
-      navigate(`/service-orders/${order.id}`);
+      navigate(`/service-orders/detail/${order.id}`);
     } catch (error) {
       toast.error(getApiErrorMessage(error, "Erro ao abrir a ordem de serviço."));
     }

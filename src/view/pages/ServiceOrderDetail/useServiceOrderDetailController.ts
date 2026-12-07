@@ -76,7 +76,12 @@ export function useServiceOrderDetailController() {
     });
 
   function handleBack() {
-    navigate("/service-orders");
+    // Volta para o board do serviço da OS; sem o dado, cai no catálogo.
+    navigate(
+      serviceOrder
+        ? `/service-orders/${serviceOrder.service.id}`
+        : "/service-orders",
+    );
   }
 
   function handleOpenAssignModal() {

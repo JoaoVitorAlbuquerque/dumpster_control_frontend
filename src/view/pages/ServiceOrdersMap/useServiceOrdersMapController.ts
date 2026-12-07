@@ -26,7 +26,7 @@ export function useServiceOrdersMapController() {
   }
 
   function handleOpenOrder(id: string) {
-    navigate(`/service-orders/${id}`);
+    navigate(`/service-orders/detail/${id}`);
   }
 
   const initialViewState =

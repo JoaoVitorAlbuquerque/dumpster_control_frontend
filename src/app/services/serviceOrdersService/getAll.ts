@@ -3,7 +3,12 @@ import { httpClient } from "../httpClient";
 
 export interface ServiceOrderFilters {
   serviceId?: string;
+  stateId?: string;
+  /** UUID do operador, ou o literal `"null"` para só as OS sem operador. */
   assignedToId?: string;
+  /** `YYYY-MM-DD` (horário de Brasília), inclusivo. Filtra por `createdAt`. */
+  startDate?: string;
+  endDate?: string;
 }
 
 type ServiceOrdersResponse = {
@@ -18,7 +23,10 @@ export async function getAll(
     page: filters.page,
     limit: filters.limit,
     serviceId: filters.serviceId ?? undefined,
+    stateId: filters.stateId ?? undefined,
     assignedToId: filters.assignedToId ?? undefined,
+    startDate: filters.startDate ?? undefined,
+    endDate: filters.endDate ?? undefined,
   };
 
   Object.keys(params).forEach(

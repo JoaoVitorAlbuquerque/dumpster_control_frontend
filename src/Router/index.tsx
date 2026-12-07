@@ -29,6 +29,9 @@ import { WorkflowDetailPage } from "../view/pages/WorkflowDetail";
 import { ServiceOrdersPage } from "../view/pages/ServiceOrders";
 import { ServiceOrderFormPage } from "../view/pages/ServiceOrderForm";
 import { ServiceOrderDetailPage } from "../view/pages/ServiceOrderDetail";
+import { ServiceOrdersWorkspacePage } from "../view/pages/ServiceOrdersWorkspace";
+import { ServiceOrdersBoardPage } from "../view/pages/ServiceOrdersBoard";
+import { ServiceOrdersListPage } from "../view/pages/ServiceOrdersList";
 import { ServiceOrdersMapPage } from "../view/pages/ServiceOrdersMap";
 import { PortalCatalog } from "../view/pages/PortalCatalog";
 import { PortalServiceOrderForm } from "../view/pages/PortalServiceOrderForm";
@@ -115,9 +118,16 @@ export function Router() {
             <Route path="service-orders/map" element={<ServiceOrdersMapPage />} />
             <Route path="service-orders/new" element={<ServiceOrderFormPage />} />
             <Route
-              path="service-orders/:id"
+              path="service-orders/detail/:id"
               element={<ServiceOrderDetailPage />}
             />
+            <Route
+              path="service-orders/:serviceId"
+              element={<ServiceOrdersWorkspacePage />}
+            >
+              <Route index element={<ServiceOrdersBoardPage />} />
+              <Route path="list" element={<ServiceOrdersListPage />} />
+            </Route>
           </Route>
         </Route>
 

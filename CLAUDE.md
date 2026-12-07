@@ -11,6 +11,10 @@ npm run typecheck  # tsc --noEmit
 npm run lint       # eslint .
 ```
 
+Dependencies are locked by `yarn.lock` (no `package-lock.json`), so use `yarn` to add
+packages even though the scripts above are written as `npm run`. Lint a single file with
+`npx eslint src/path/to/file.tsx`.
+
 There is **no test runner** in this project (no vitest/jest, no `*.test.*` files). Do not
 invent test commands. `npm run build` + `npm run lint` is the verification loop.
 
@@ -104,6 +108,38 @@ Access control has two halves that must be kept in sync:
 
 Adding a role-restricted screen means editing both.
 
+`SUPER_ADMIN` is a wildcard on **both** halves (`AuthGuard` and `getVisibleNavItems`
+short-circuit for it), so don't list it in `roles` unless a screen is *exclusively* its
+own (e.g. `/tenants`). Route guard redirects are not 403 pages: a signed-in user hitting a
+public (`isPrivate={false}`) route, or a role-forbidden route, is sent to `/admin`; a
+signed-out user hitting a private route is sent to `/`.
+
+### Two generations of domain
+
+The codebase carries two overlapping flows. Don't mix them up or "consolidate" them
+without being asked:
+
+- **Legacy "requests"** (`requestsService`, `Request`, `AdminRequest`, `RequestsMap`,
+  `Order`, `RequestSuccess`) — the original dumpster-rental flow. Its admin nav entries
+  are currently commented out in `navigation.ts` but the routes are still registered.
+- **Current "service orders" / assets / workflows / maintenances / tenants** — the
+  generic multi-tenant model, plus the public citizen portal under `/portal/*`
+  (`publicPortalService`, `Portal*` pages), which is unauthenticated and relies purely on
+  the `x-tenant` header.
+
+Commented-out nav items and routes are intentional parking, not dead code to delete.
+
+Service-order routes: `/service-orders` (service catalog) → `/service-orders/:serviceId`
+(board) and `/service-orders/:serviceId/list` (table), both children of
+`ServiceOrdersWorkspacePage`, which owns the shared header and passes
+`{ serviceId, assignedToId }` down via `<Outlet context>`. The OS detail lives at
+`/service-orders/detail/:id` precisely so it doesn't collide with `:serviceId`.
+
+The list view filters and paginates **on the server** (`startDate`/`endDate` as
+`YYYY-MM-DD`, `assignedToId=null` = unassigned, `limit` ≤ 200) and exports PDFs via
+`/service-orders/export/pdf` and `/today/pdf`. Those are `responseType: "blob"` calls, so a
+400 arrives as JSON *inside a Blob* — use `getBlobErrorMessage`, not `getApiErrorMessage`.
+
 ### Data fetching
 
 react-query v5. Hooks in `app/hooks` wrap a service op and return a friendly shape
@@ -113,6 +149,8 @@ react-query v5. Hooks in `app/hooks` wrap a service op and return a friendly sha
   `invalidateQueries` the resource key.
 - `staleTime: Infinity` for stable reference data.
 - For volatile data (e.g. asset availability) use `staleTime: 0, gcTime: 0`.
+- The global `QueryClient` (`App.tsx`) defaults to `retry: false` and
+  `refetchOnWindowFocus: false`; opt in per query when you want either.
 - For polling, drive `refetchInterval` off the data and stop when done. Also return
   `isLoading: isFetching && !data` so polling doesn't flash the page into a spinner.
 
@@ -146,6 +184,16 @@ Maps only plot records the API already filtered to `geocodeStatus: DONE`.
 - **All UI copy is PT-BR.** Match it.
 - **New screens must be responsive.** The established list pattern is a
   `hidden md:block` table plus a `md:hidden` stack of cards showing the same data.
+
+### Tenant features
+
+`TenantContext.hasFeature(key, fallback)` is a stub: the feature map is empty because no
+public endpoint exposes tenant config yet, so every call returns its `fallback`. Don't
+assume a flag can ever be `true` until that data source is wired in.
+
+### Deployment
+
+Vercel SPA (`vercel.json` rewrites everything to `/`); there is no server-side routing.
 
 ### Known naming quirks (do not "fix" casually — they're wired into the router)
 

@@ -161,7 +161,7 @@ export function AbuseRankingTable({
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <Link
-                            to={`/service-orders/${order.id}`}
+                            to={`/service-orders/detail/${order.id}`}
                             className="font-semibold text-[#00786f] hover:underline"
                           >
                             {order.protocol}

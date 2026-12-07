@@ -1,4 +1,7 @@
-export type ReportType = "REQUESTS_EXCEL" | "APPROVED_PDF";
+export type ReportType =
+  | "REQUESTS_EXCEL"
+  | "APPROVED_PDF"
+  | "SERVICE_ORDERS_PDF";
 
 export type ReportStatus = "PENDING" | "PROCESSING" | "DONE" | "FAILED";
 
