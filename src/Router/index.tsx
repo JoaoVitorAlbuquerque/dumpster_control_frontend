@@ -1,49 +1,49 @@
-import { Routes, Route, BrowserRouter } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import { AuthGuard } from "./AuthGuard";
 import { ROLES } from "../app/config/roles";
-import { Login } from "../view/pages/Login/indes";
 import { AuthLayout } from "../view/layouts/AuthLayout";
 import { WrappedScreen } from "../view/layouts/WrappedScreen";
-import { Request } from "../view/pages/Request";
-import { ForgotPassword } from "../view/pages/ForgotPassword/indes";
-import { ResetPassword } from "../view/pages/ResetPassword/indes";
-import { OrderPage } from "../view/pages/Order";
-import { AdminRequest } from "../view/pages/AdminRequest";
-import { RequestsMap } from "../view/pages/RequestsMap";
-import { Dashboard } from "../view/pages/Dashboard";
-import { ProtocolConsultPage } from "../view/pages/ProtocolConsultPage";
+import { Login } from "../view/pages/Login/indes";
+import { AuthGuard } from "./AuthGuard";
+// import { Request } from "../view/pages/Request";
 import { NotFoundPage } from "../view/components/NotFoundPage";
-import { ProfilePage } from "../view/pages/ProfilePage";
-import { RequestSuccess } from "../view/pages/RequestSuccess";
 import { AbuseMonitoringPage } from "../view/pages/AbuseMonitoringPage";
-import { AssetsPage } from "../view/pages/Assets";
-import { AssetFormPage } from "../view/pages/AssetForm";
-import { AssetDetailPage } from "../view/pages/AssetDetail";
+import { AcceptInvitePage } from "../view/pages/AcceptInvite";
+import { AdminRequest } from "../view/pages/AdminRequest";
 import { AssetCategoriesPage } from "../view/pages/AssetCategories";
+import { AssetCostsRankingPage } from "../view/pages/AssetCostsRanking";
+import { AssetDetailPage } from "../view/pages/AssetDetail";
+import { AssetFormPage } from "../view/pages/AssetForm";
+import { AssetsPage } from "../view/pages/Assets";
+import { Dashboard } from "../view/pages/Dashboard";
+import { ForgotPassword } from "../view/pages/ForgotPassword/indes";
+import { MaintenancePlansPage } from "../view/pages/MaintenancePlans";
+import { MaintenancesPage } from "../view/pages/Maintenances";
+import { OrderPage } from "../view/pages/Order";
+import { PortalCatalog } from "../view/pages/PortalCatalog";
+import { PortalProtocol } from "../view/pages/PortalProtocol";
+import { PortalServiceOrderForm } from "../view/pages/PortalServiceOrderForm";
+import { PortalTrack } from "../view/pages/PortalTrack";
+import { ProfilePage } from "../view/pages/ProfilePage";
+import { ProtocolConsultPage } from "../view/pages/ProtocolConsultPage";
 import { ReportJobsPage } from "../view/pages/ReportJobs";
-import { ServicesPage } from "../view/pages/Services";
-import { WorkflowsPage } from "../view/pages/Workflows";
-import { WorkflowFormPage } from "../view/pages/WorkflowForm";
-import { WorkflowDetailPage } from "../view/pages/WorkflowDetail";
-import { ServiceOrdersPage } from "../view/pages/ServiceOrders";
-import { ServiceOrderFormPage } from "../view/pages/ServiceOrderForm";
+import { RequestsMap } from "../view/pages/RequestsMap";
+import { RequestSuccess } from "../view/pages/RequestSuccess";
+import { ResetPassword } from "../view/pages/ResetPassword/indes";
 import { ServiceOrderDetailPage } from "../view/pages/ServiceOrderDetail";
-import { ServiceOrdersWorkspacePage } from "../view/pages/ServiceOrdersWorkspace";
+import { ServiceOrderFormPage } from "../view/pages/ServiceOrderForm";
+import { ServiceOrdersPage } from "../view/pages/ServiceOrders";
 import { ServiceOrdersBoardPage } from "../view/pages/ServiceOrdersBoard";
 import { ServiceOrdersListPage } from "../view/pages/ServiceOrdersList";
 import { ServiceOrdersMapPage } from "../view/pages/ServiceOrdersMap";
-import { PortalCatalog } from "../view/pages/PortalCatalog";
-import { PortalServiceOrderForm } from "../view/pages/PortalServiceOrderForm";
-import { PortalTrack } from "../view/pages/PortalTrack";
-import { PortalProtocol } from "../view/pages/PortalProtocol";
-import { TenantsPage } from "../view/pages/Tenants";
+import { ServiceOrdersWorkspacePage } from "../view/pages/ServiceOrdersWorkspace";
+import { ServicesPage } from "../view/pages/Services";
 import { TenantDetailPage } from "../view/pages/TenantDetail";
-import { MaintenancesPage } from "../view/pages/Maintenances";
-import { MaintenancePlansPage } from "../view/pages/MaintenancePlans";
-import { AssetCostsRankingPage } from "../view/pages/AssetCostsRanking";
+import { TenantsPage } from "../view/pages/Tenants";
 import { UsersPage } from "../view/pages/Users";
-import { AcceptInvitePage } from "../view/pages/AcceptInvite";
+import { WorkflowDetailPage } from "../view/pages/WorkflowDetail";
+import { WorkflowFormPage } from "../view/pages/WorkflowForm";
+import { WorkflowsPage } from "../view/pages/Workflows";
 
 export function Router() {
   return (
@@ -58,7 +58,8 @@ export function Router() {
           <Route element={<WrappedScreen />}>
             <Route path="reset-password" element={<ResetPassword />} />
             <Route path="accept-invite" element={<AcceptInvitePage />} />
-            <Route path="/" element={<Request />} />
+            {/* <Route path="/" element={<Request />} /> */}
+            <Route path="/" element={<PortalCatalog />} />
             <Route path="/consult-protocol" element={<ProtocolConsultPage />} />
             <Route
               path="/request/success/:protocol/:activity"
@@ -115,8 +116,14 @@ export function Router() {
             />
             <Route path="report-jobs" element={<ReportJobsPage />} />
             <Route path="service-orders" element={<ServiceOrdersPage />} />
-            <Route path="service-orders/map" element={<ServiceOrdersMapPage />} />
-            <Route path="service-orders/new" element={<ServiceOrderFormPage />} />
+            <Route
+              path="service-orders/map"
+              element={<ServiceOrdersMapPage />}
+            />
+            <Route
+              path="service-orders/new"
+              element={<ServiceOrderFormPage />}
+            />
             <Route
               path="service-orders/detail/:id"
               element={<ServiceOrderDetailPage />}
